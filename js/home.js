@@ -408,7 +408,7 @@
   $("print-cv").innerHTML =
     "<h1>Guy Girmonsky</h1>" +
     '<p class="sub">Research engineer on AI platforms at IBM. M.Sc. student at Reichman University.</p>' +
-    '<p class="reach">guygir@gmail.com · github.com/guygir · guygir.itch.io · huggingface.co/Guygir</p>' +
+    '<p class="reach">guygir@gmail.com · github.com/guygir · guygir.itch.io</p>' +
     "<h2>Experience &amp; education</h2>" + ENTRIES.map((e) => row(e.year, e.title, [e.detail, e.award, e.note].filter(Boolean).join(" "))).join("") +
     "<h2>Publications &amp; patent</h2>" + pubs.join("") +
     "<h2>Selected projects</h2>" + FEATURED.map((it) => row(TAGS[it.section] || it.tag, it.title, it.blurb + (it.href ? " " + it.href.replace(/^https?:\/\//, "") : ""))).join("");
