@@ -102,7 +102,10 @@
   /* "Live now" is hand-picked: current research plus the repos with recent pushes. */
   const LIVE = ["llmd", "iagt", "klafi", "gamerev"];
   const CATS = [
-    { key: "live", label: "Live now", groups: [{ list: () => LIVE.map(byId).filter(Boolean) }] },
+    { key: "live", label: "Live now", groups: [
+      { label: "Research", list: () => LIVE.map(byId).filter((it) => it && it.section === "work") },
+      { label: "Games", list: () => LIVE.map(byId).filter((it) => it && it.section !== "work") },
+    ] },
     { key: "work", label: "Research", groups: [
       { label: "IBM Research", list: () => ITEMS.filter((it) => on(it) && it.section === "work" && it.id !== "iagt") },
       { label: "M.Sc. thesis", list: () => ITEMS.filter((it) => it.id === "iagt") },
@@ -125,6 +128,7 @@
     comb.innerHTML = c.groups.map((g) => {
       /* Keep the cluster roughly square: a honeycomb (c, c-1, c…) when it fits exactly, otherwise full rows. */
       const list = g.list(), n = list.length, base = Math.max(1, Math.ceil(Math.sqrt(n)));
+      if (!n) return "";
       const honey = (c) => { for (let t = 0, r = 0; r < c && t < n; r++) { t += r % 2 ? c - 1 : c; if (t === n) return true; } return false; };
       const cols = honey(base) ? base : honey(base + 1) ? base + 1 : base, even = !honey(cols) && n > cols, rows = [];
       for (let i = 0, r = 0; i < n; r++) { const k = r % 2 && !even ? cols - 1 : cols; rows.push(list.slice(i, i + k)); i += k; }

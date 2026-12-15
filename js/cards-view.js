@@ -39,7 +39,10 @@
   document.getElementById("stat-total").textContent = money(pf ? pf.value : sum(cards, value));
   var count = document.getElementById("stat-count");
   count.textContent = String(pf ? pf.cards : cards.length);
-  if (pf) count.appendChild(el("small", "", (pf.sealed ? "plus " + pf.sealed + " sealed · " : "") + "top " + cards.length + " shown"));
+  var note = [];
+  if (pf && pf.sealed) note.push("plus " + pf.sealed + " sealed");
+  if (pf && cards.length < pf.cards + (pf.sealed || 0)) note.push("top " + cards.length + " shown");
+  if (pf) { if (note.length) count.appendChild(el("small", "", note.join(" · "))); }
   else if (copies !== cards.length) count.appendChild(el("small", "", copies + " with duplicates"));
   document.getElementById("stat-date").textContent = niceDate(data.updated);
   document.getElementById("stats").hidden = false;

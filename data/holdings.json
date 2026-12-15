@@ -1,41 +1,15 @@
 {
  "portfolio": {
   "name": "Main",
-  "cards": 863,
-  "sealed": 15,
+  "cards": 7,
+  "sealed": 0,
   "graded": 0,
-  "value": 983.63
+  "value": 521.95
  },
  "top": [
   {
-   "id": 635368,
-   "name": "Origins - Booster Display",
-   "category": 89,
-   "group": 24344,
-   "set": "Origins",
-   "game": "Riftbound",
-   "finish": "Normal",
-   "condition": "Near Mint",
-   "qty": 2,
-   "card": false,
-   "collectr_price": 127.1
-  },
-  {
-   "id": 625670,
-   "name": "Destined Rivals Booster Bundle",
-   "category": 3,
-   "group": 24269,
-   "set": "Destined Rivals",
-   "game": "Pokemon",
-   "finish": "Normal",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": false,
-   "collectr_price": 66.37
-  },
-  {
-   "id": 652812,
-   "name": "Kai'Sa - Survivor",
+   "id": 653093,
+   "name": "Kai'Sa - Daughter of the Void (Overnumbered)",
    "category": 89,
    "group": 24344,
    "set": "Origins",
@@ -44,37 +18,11 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 52.98
+   "collectr_price": 177.89
   },
   {
-   "id": 642621,
-   "name": "Genesect ex",
-   "category": 3,
-   "group": 24325,
-   "set": "Black Bolt",
-   "game": "Pokemon",
-   "finish": "Holofoil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 31.76
-  },
-  {
-   "id": 642204,
-   "name": "Leavanny",
-   "category": 3,
-   "group": 24326,
-   "set": "White Flare",
-   "game": "Pokemon",
-   "finish": "Holofoil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 26.58
-  },
-  {
-   "id": 652906,
-   "name": "Unchecked Power",
+   "id": 653115,
+   "name": "Sett - The Boss (Overnumbered)",
    "category": 89,
    "group": 24344,
    "set": "Origins",
@@ -83,11 +31,11 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 24.61
+   "collectr_price": 80.23
   },
   {
-   "id": 652801,
-   "name": "Falling Star",
+   "id": 653111,
+   "name": "Viktor - Herald of the Arcane (Overnumbered)",
    "category": 89,
    "group": 24344,
    "set": "Origins",
@@ -96,11 +44,11 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 13.14
+   "collectr_price": 76.99
   },
   {
-   "id": 652996,
-   "name": "Seal of Discord",
+   "id": 653107,
+   "name": "Leona - Radiant Dawn (Overnumbered)",
    "category": 89,
    "group": 24344,
    "set": "Origins",
@@ -109,76 +57,11 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 12.23
+   "collectr_price": 62.05
   },
   {
-   "id": 509951,
-   "name": "Houndour",
-   "category": 3,
-   "group": 23228,
-   "set": "Obsidian Flames",
-   "game": "Pokemon",
-   "finish": "Holofoil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 10.23
-  },
-  {
-   "id": 652814,
-   "name": "Seal of Rage",
-   "category": 89,
-   "group": 24344,
-   "set": "Origins",
-   "game": "Riftbound",
-   "finish": "Foil",
-   "condition": "Near Mint",
-   "qty": 2,
-   "card": true,
-   "collectr_price": 9.73
-  },
-  {
-   "id": 543843,
-   "name": "Twilight Masquerade Booster Pack",
-   "category": 3,
-   "group": 23473,
-   "set": "Twilight Masquerade",
-   "game": "Pokemon",
-   "finish": "Normal",
-   "condition": "Near Mint",
-   "qty": 12,
-   "card": false,
-   "collectr_price": 9.33
-  },
-  {
-   "id": 653154,
-   "name": "Master Yi - Wuju Bladesman (Starter)",
-   "category": 89,
-   "group": 24439,
-   "set": "Origins: Proving Grounds",
-   "game": "Riftbound",
-   "finish": "Foil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 9.0
-  },
-  {
-   "id": 653158,
-   "name": "Garen - Might of Demacia (Starter)",
-   "category": 89,
-   "group": 24439,
-   "set": "Origins: Proving Grounds",
-   "game": "Riftbound",
-   "finish": "Foil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 9.0
-  },
-  {
-   "id": 652811,
-   "name": "Kadregrin the Infernal",
+   "id": 653095,
+   "name": "Volibear - Relentless Storm (Overnumbered)",
    "category": 89,
    "group": 24344,
    "set": "Origins",
@@ -187,102 +70,11 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 8.5
+   "collectr_price": 58.04
   },
   {
-   "id": 642247,
-   "name": "Mienshao",
-   "category": 3,
-   "group": 24326,
-   "set": "White Flare",
-   "game": "Pokemon",
-   "finish": "Holofoil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 8.21
-  },
-  {
-   "id": 653152,
-   "name": "Annie - Dark Child (Starter)",
-   "category": 89,
-   "group": 24439,
-   "set": "Origins: Proving Grounds",
-   "game": "Riftbound",
-   "finish": "Foil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 8.0
-  },
-  {
-   "id": 653156,
-   "name": "Lux - Lady of Luminosity (Starter)",
-   "category": 89,
-   "group": 24439,
-   "set": "Origins: Proving Grounds",
-   "game": "Riftbound",
-   "finish": "Normal",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 7.25
-  },
-  {
-   "id": 642272,
-   "name": "Braviary",
-   "category": 3,
-   "group": 24325,
-   "set": "Black Bolt",
-   "game": "Pokemon",
-   "finish": "Holofoil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 6.92
-  },
-  {
-   "id": 642264,
-   "name": "Durant",
-   "category": 3,
-   "group": 24326,
-   "set": "White Flare",
-   "game": "Pokemon",
-   "finish": "Holofoil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 6.7
-  },
-  {
-   "id": 642230,
-   "name": "Stunfisk",
-   "category": 3,
-   "group": 24326,
-   "set": "White Flare",
-   "game": "Pokemon",
-   "finish": "Holofoil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 5.22
-  },
-  {
-   "id": 586831,
-   "name": "Charizard ex",
-   "category": 3,
-   "group": 22872,
-   "set": "Scarlet & Violet Promo",
-   "game": "Pokemon",
-   "finish": "Holofoil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 5.0
-  },
-  {
-   "id": 652970,
-   "name": "Pack of Wonders",
+   "id": 653105,
+   "name": "Yasuo - Unforgiven (Overnumbered)",
    "category": 89,
    "group": 24344,
    "set": "Origins",
@@ -291,11 +83,11 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 4.5
+   "collectr_price": 40.4
   },
   {
-   "id": 652902,
-   "name": "Seal of Insight",
+   "id": 653099,
+   "name": "Darius - Hand of Noxus (Overnumbered)",
    "category": 89,
    "group": 24344,
    "set": "Origins",
@@ -304,98 +96,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 4.37
-  },
-  {
-   "id": 653015,
-   "name": "Imperial Decree",
-   "category": 89,
-   "group": 24344,
-   "set": "Origins",
-   "game": "Riftbound",
-   "finish": "Foil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 4.36
-  },
-  {
-   "id": 550253,
-   "name": "Perrin",
-   "category": 3,
-   "group": 23473,
-   "set": "Twilight Masquerade",
-   "game": "Pokemon",
-   "finish": "Holofoil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 4.35
-  },
-  {
-   "id": 652941,
-   "name": "Sabotage",
-   "category": 89,
-   "group": 24344,
-   "set": "Origins",
-   "game": "Riftbound",
-   "finish": "Foil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 4.33
-  },
-  {
-   "id": 652783,
-   "name": "Noxus Hopeful",
-   "category": 89,
-   "group": 24344,
-   "set": "Origins",
-   "game": "Riftbound",
-   "finish": "Foil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 4.31
-  },
-  {
-   "id": 652886,
-   "name": "Singularity",
-   "category": 89,
-   "group": 24344,
-   "set": "Origins",
-   "game": "Riftbound",
-   "finish": "Foil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 4.26
-  },
-  {
-   "id": 653060,
-   "name": "Zenith Blade",
-   "category": 89,
-   "group": 24344,
-   "set": "Origins",
-   "game": "Riftbound",
-   "finish": "Foil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 4.07
-  },
-  {
-   "id": 653136,
-   "name": "Annie - Fiery",
-   "category": 89,
-   "group": 24439,
-   "set": "Origins: Proving Grounds",
-   "game": "Riftbound",
-   "finish": "Normal",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 3.94
+   "collectr_price": 26.35
   }
  ]
 }
