@@ -19,10 +19,12 @@
     <link rel="icon" href="logo/card/kit/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="logo/card/kit/apple-touch-icon.png" />
     <link rel="preload" href="fonts/fraunces-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="css/home.css?v=20261215e" />
+    <script>try { if (localStorage.getItem("bg") === "notebook") document.documentElement.dataset.bg = "notebook"; } catch (e) {}</script>
+    <link rel="stylesheet" href="css/home.css?v=20261215g" />
     </head>
   <body>
     <a class="skip" href="#timeline">Skip to content</a>
+    <button type="button" class="bg-toggle" id="bg-toggle" aria-pressed="false"><i aria-hidden="true"></i><span>Notebook paper</span></button>
 
     <header class="stage" id="top" data-nav="Intro">
       <div class="top">
@@ -172,10 +174,10 @@
 
     <div class="print-cv" id="print-cv"></div>
 
-    <script src="js/data.js?v=20261215e"></script>
-    <script src="js/timeline.js?v=20261215e"></script>
-    <script src="js/activity.js?v=20261215e"></script>
-    <script src="js/contributions.js?v=20261215e"></script>
-    <script src="js/home.js?v=20261215e"></script>
+    <script src="js/data.js?v=20261215g"></script>
+    <script src="js/timeline.js?v=20261215g"></script>
+    <script src="js/activity.js?v=20261215g"></script>
+    <script src="js/contributions.js?v=20261215g"></script>
+    <script src="js/home.js?v=20261215g"></script>
   </body>
 </html>

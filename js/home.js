@@ -375,6 +375,23 @@
       auto();
     });
 
+  /* ----- Background toggle: dotted grid (default) or ruled notebook paper ----- */
+  const bgBtn = $("bg-toggle");
+  if (bgBtn) {
+    const root = document.documentElement;
+    const paint = () => {
+      const nb = root.dataset.bg === "notebook";
+      bgBtn.setAttribute("aria-pressed", String(nb));
+      bgBtn.querySelector("span").textContent = nb ? "Dotted paper" : "Notebook paper";
+    };
+    bgBtn.addEventListener("click", () => {
+      if (root.dataset.bg === "notebook") delete root.dataset.bg; else root.dataset.bg = "notebook";
+      try { localStorage.setItem("bg", root.dataset.bg || "dots"); } catch (e) {}
+      paint();
+    });
+    paint();
+  }
+
   /* ----- Section dots, reveal, keys ----- */
   const secs = Array.from(document.querySelectorAll("[data-nav]"));
   const dots = $("dots");
