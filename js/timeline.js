@@ -3,7 +3,10 @@ window.TIMELINE = {
     {
       year: "2024–",
       title: "IBM Research",
-      detail: "Research student 2024–25. Research Engineer since 2026. AI platforms. TCAP award for leadership of the llm-d open-source project.",
+      detail: "Research student 2024–25. Research Engineer since 2026. AI platforms.",
+      award: "TCAP award for leadership of the llm-d open-source project.",
+      note: "Code owner of preprocessing and the PVC evictor in llm-d-kv-cache.",
+      link: "https://github.com/llm-d/llm-d-kv-cache",
       source: "CV; index.html intro",
     },
     {
@@ -17,8 +20,7 @@ window.TIMELINE = {
       title: "Scheduling Games",
       detail: "Thesis (in progress): Scheduling Games with Strategic Job Durations (Algorithmic Game Theory), advisor Tami Tamir. Talk at Israel AGT Day 2026. ISTRC 2025–26 scholarship.",
       talk: "Talk at Israel AGT Day 2026",
-      // TODO: when the AGT Day 2026 deck exists, set slides to "assets/agt-day-2026.pptx"
-      slides: null,
+      slides: "assets/agt-day-2026.pdf",
       source: "js/data.js (iagt)",
     },
     {
@@ -56,6 +58,12 @@ window.TIMELINE = {
       title: "Tel Aviv University, B.Sc.",
       detail: "Computer Science and Mathematics.",
       source: "CV",
+    },
+    {
+      year: "2018–19",
+      title: "Pepperi",
+      detail: "Technical consultant.",
+      source: "Guy, Dec 2026",
     },
     {
       year: "2015–18",

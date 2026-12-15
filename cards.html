@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The binder · Guy Girmonsky</title>
+    <meta name="description" content="Guy Girmonsky's trading card binder, mostly Riftbound, with market prices." />
+    <meta name="theme-color" content="#FCFBF8" />
+    <link rel="icon" href="logo/card/kit/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="logo/card/kit/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="logo/card/kit/apple-touch-icon.png" />
+    <link rel="preload" href="fonts/fraunces-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/home.css?v=20261214d" />
+    <link rel="stylesheet" href="css/cards.css?v=20261214b" />
+  </head>
+  <body class="binder-page">
+    <a class="skip" href="#grid">Skip to cards</a>
+
+    <header class="binder-head">
+      <a class="back" href="index.html#notes"><span aria-hidden="true">←</span> Guy Girmonsky</a>
+      <p class="kicker">Off the clock</p>
+      <h1>The binder</h1>
+      <p class="lede">I collect Riftbound, the League of Legends card game. This is what is in the sleeves, with market prices.</p>
+      <dl class="stats" id="stats" hidden>
+        <div><dt>Total value</dt><dd id="stat-total"></dd></div>
+        <div><dt>Cards</dt><dd id="stat-count"></dd></div>
+        <div><dt>Updated</dt><dd id="stat-date"></dd></div>
+      </dl>
+    </header>
+
+    <main class="binder">
+      <div class="controls" id="controls" hidden>
+        <div class="sets" id="sets" role="group" aria-label="Filter by set"></div>
+        <label class="sort">Sort
+          <select id="sort">
+            <option value="value">Value</option>
+            <option value="change">Change</option>
+            <option value="name">Name</option>
+          </select>
+        </label>
+      </div>
+      <p class="showing" id="showing" aria-live="polite"></p>
+      <ul class="grid" id="grid"></ul>
+      <noscript><p class="showing">The card list needs JavaScript.</p></noscript>
+    </main>
+
+    <footer class="binder-foot">
+      <p id="foot-note"></p>
+      <p><a href="index.html">Back to the home page</a></p>
+    </footer>
+
+    <script src="js/cards.js?v=20261214b"></script>
+    <script src="js/cards-view.js?v=20261214b"></script>
+  </body>
+</html>

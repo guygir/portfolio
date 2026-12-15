@@ -1,210 +1,172 @@
 <!DOCTYPE html>
-<html lang="en" data-layout="even">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Guy Girmonsky</title>
-    <meta name="description" content="Work, games, and projects by Guy Girmonsky." />
-    <meta name="theme-color" content="#F6F3EC" />
+    <meta name="description" content="Research systems, playable games, and small tools by Guy Girmonsky." />
+    <meta name="theme-color" content="#FCFBF8" />
+    <link rel="icon" href="logo/card/kit/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="logo/card/kit/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="logo/card/kit/apple-touch-icon.png" />
     <link rel="preload" href="fonts/fraunces-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
-    <script>
-      (function () {
-        var layout = "even";
-        var debug = "0";
-        try {
-          var params = new URLSearchParams(location.search);
-          var query = params.get("layout");
-          if (query === "uneven" || query === "cards" || query === "even") layout = query;
-          else {
-            var stored = localStorage.getItem("board-layout");
-            if (stored === "uneven" || stored === "cards") layout = stored;
-            else if (stored && stored !== "even") localStorage.removeItem("board-layout");
-          }
-          var dq = params.get("debug");
-          if (dq === "1" || dq === "0") debug = dq;
-          else if (localStorage.getItem("debug-open") === "1") debug = "1";
-        } catch (err) {}
-        document.documentElement.setAttribute("data-layout", layout);
-        document.documentElement.setAttribute("data-debug", debug);
-      })();
-    </script>
-    <link rel="stylesheet" href="css/styles.css?v=20261021a" />
-  </head>
-  <body data-view="current">
-    <a class="skip" href="#gallery">Skip to work</a>
+    <link rel="stylesheet" href="css/home.css?v=20261215c" />
+    </head>
+  <body>
+    <a class="skip" href="#timeline">Skip to content</a>
 
-    <aside id="debug-bar" class="debug-bar">
-      <button type="button" class="debug-chip" data-debug-toggle aria-expanded="false" aria-controls="debug-panel">Debug</button>
-      <div id="debug-panel" class="debug-panel" hidden>
-        <div class="debug-group layout-switch" role="radiogroup" aria-label="Board layout">
-          <span class="debug-label">Layout</span>
-          <button type="button" role="radio" data-layout="even" aria-checked="true">Even</button>
-          <button type="button" role="radio" data-layout="uneven" aria-checked="false">Uneven</button>
-          <button type="button" role="radio" data-layout="cards" aria-checked="false">Cards</button>
-        </div>
-        <div id="strip-preview" class="debug-group">
-          <span class="debug-label">Strip</span>
-          <div class="debug-modes" role="radiogroup" aria-label="Strip preview mode">
-            <button type="button" role="radio" data-strip="off" aria-checked="true">Off</button>
-            <button type="button" role="radio" data-strip="games" aria-checked="false">Games</button>
-            <button type="button" role="radio" data-strip="activity" aria-checked="false">Activity</button>
-            <button type="button" role="radio" data-strip="categories" aria-checked="false">Categories</button>
-            <button type="button" role="radio" data-strip="keywords" aria-checked="false">Keywords</button>
-          </div>
-          <button type="button" class="debug-desc" role="switch" aria-checked="true" data-desc-toggle>Descriptions</button>
+    <header class="stage" id="top" data-nav="Intro">
+      <div class="top">
+        <div class="keys" aria-label="Keyboard shortcuts">
+          <kbd>J</kbd><kbd>K</kbd><span>next / previous section</span>
+          <button type="button" id="print-btn" title="Print a one-page CV">⌘P</button><span>prints a one-page CV</span>
         </div>
       </div>
-    </aside>
-
-    <header class="masthead" id="chrome">
-      <a class="wordmark" href="#top">Guy Girmonsky</a>
-      <a class="mast-contact" href="#contact">Contact</a>
+      <div class="stage-inner">
+        <div class="intro">
+          <h1 class="id-name">Guy Girmonsky</h1>
+          <p class="id-hello">
+            AI Platform Research Engineer at IBM Research. I research <mark>distributed LLM inference</mark> by day, and <mark class="b">play, review and develop games</mark> by night (yes, also in the pre-AI era).
+          </p>
+          <div class="id-foot">
+          <ul class="id-links">
+            <li><a href="https://www.linkedin.com/in/guy-girmonsky-661b61247/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href="https://github.com/guygir" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="https://scholar.google.co.il/citations?view_op=list_works&amp;hl=en&amp;user=_VMWNfcAAAAJ" target="_blank" rel="noopener noreferrer">Scholar</a></li>
+            <li><a href="https://guygir.itch.io" target="_blank" rel="noopener noreferrer">itch.io</a></li>
+          </ul>
+            <a class="cv-sticker" href="assets/Guy_Girmonsky_CV.pdf"><b>CV</b><span>Download ↓</span></a>
+          </div>
+        </div>
+        <div class="polaroid">
+          <span class="tape" aria-hidden="true"></span>
+          <div id="photo-slot">
+            <button type="button" class="id-photo" id="photo" aria-label="Portrait of Guy Girmonsky. Press to play a sliding puzzle.">
+              <img src="images/profile/guy-portrait.jpg" alt="" width="208" height="208" />
+              <span class="id-photo-hint">Play</span>
+            </button>
+          </div>
+          <p class="id-role" id="id-role">Click the photo to shuffle it</p>
+          <button type="button" class="photo-next" id="photo-next" hidden>Next photo →</button>
+        </div>
+      </div>
+      <p class="stage-cue"><a href="#timeline">Scroll <span aria-hidden="true">↓</span></a></p>
     </header>
 
-    <main id="top">
-      <section class="intro" id="intro">
-        <p class="intro-role">Research engineer on AI platforms at IBM</p>
-        <p class="intro-bio">Previously hybrid-cloud storage. M.Sc. student. Before that I shipped Unity games for Club Tech.</p>
-        <p class="intro-links">
-          <a href="mailto:guygir@gmail.com">guygir@gmail.com</a>
-          <a href="https://github.com/guygir">GitHub</a>
-          <span class="intro-cv">
-            <a href="assets/Guy_Girmonsky_CV.pdf">CV (PDF)</a>
-            <span class="intro-updated">Updated Oct 2026</span>
-          </span>
-          <a href="https://scholar.google.co.il/citations?view_op=list_works&amp;hl=en&amp;user=_VMWNfcAAAAJ">Google Scholar</a>
-        </p>
-      </section>
-
-      <div id="gallery"></div>
-
-      <section id="pubs">
-        <h2 class="reveal">Publications &amp; Patent</h2>
-        <article class="pub pub-patent">
-          <p class="pub-kind">Patent</p>
-          <h3>Efficient Exponent Compression for Large AI Models</h3>
-          <p>US app. 19/365,918, 2025</p>
-        </article>
-        <ul class="pub-list">
-          <li>
-            <cite>SkyStore: Cost-Optimized Object Storage Across Regions and Clouds</cite>
-            <span class="pub-venue">VLDB 2025</span>
-            <a href="https://arxiv.org/abs/2502.20818">Paper</a>
-          </li>
-          <li>
-            <cite>ZipNN: Lossless Compression for AI Models</cite>
-            <span class="pub-venue">IEEE CLOUD 2025</span>
-            <a href="https://arxiv.org/abs/2411.05239">Paper</a>
-            <a href="projects/zipnn.html">Explore ZipNN</a>
-          </li>
-        </ul>
-      </section>
-
-      <section id="about">
-        <h2 class="reveal">About</h2>
-        <div class="about-grid">
-          <figure class="portrait">
-            <img src="images/profile/guy-girmonsky.jpg" alt="" width="220" height="220" />
-          </figure>
-          <div class="about-copy">
-            <p>
-              I collect Riftbound. The binder is on
-              <a href="https://app.getcollectr.com/showcase/profile/@guygir">Collectr</a>.
-            </p>
-          </div>
-          <div class="journey" id="journey">
-            <h3>Timeline</h3>
-            <ol class="timeline" id="timeline"></ol>
+    <main class="sheet-wrap">
+      <section class="band" id="timeline" data-nav="Timeline" aria-labelledby="tl-h">
+        <div class="head reveal">
+          <h2 id="tl-h">Study, work and play</h2>
+          <p>Timeline</p>
+        </div>
+        <div class="tl-scroll">
+          <div class="tl" id="tl">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <path class="p-main" id="p-main" />
+              <path class="p-next" id="p-next" />
+              <path class="p-branch" id="p-branch" />
+              <path class="p-thesis" id="p-thesis" />
+            </svg>
           </div>
         </div>
-
-        <section class="pulse" aria-label="GitHub contribution calendar">
-          <h3>Now</h3>
-          <p>Last year on GitHub. Darker cells are busier days; stamp-outlined days have pull requests.</p>
-          <p class="pulse-total" id="pulse-total"></p>
-          <div class="pulse-cal">
-            <div class="pulse-months" id="pulse-months"></div>
-            <div class="pulse-board" id="pulse-board"></div>
-          </div>
-          <p class="pulse-key">
-            <span>Less</span>
-            <i class="pulse-swatch lv-0"></i>
-            <i class="pulse-swatch lv-1"></i>
-            <i class="pulse-swatch lv-2"></i>
-            <i class="pulse-swatch lv-3"></i>
-            <i class="pulse-swatch lv-4"></i>
-            <span>More</span>
-            <span class="pulse-key-pr"><i class="pulse-swatch is-pr"></i>pull request</span>
-          </p>
-        </section>
+        <p class="tl-legend"><span><i class="t"></i>Studies</span><span><i></i>Work</span><span><i class="b"></i>Games &amp; play</span></p>
+        <div class="tl-card" id="tl-card" aria-live="polite"></div>
       </section>
 
-      <section id="contact">
-        <h2 class="reveal">Contact</h2>
-        <p><a href="mailto:guygir@gmail.com">guygir@gmail.com</a></p>
-        <ul>
-          <li><a href="https://github.com/guygir">GitHub</a></li>
-          <li>
-            <a href="assets/Guy_Girmonsky_CV.pdf">CV (PDF)</a>
-            <span class="intro-updated">Updated Oct 2026</span>
+      <section class="band" id="notes" data-nav="Notes" aria-labelledby="notes-h">
+        <div class="head reveal">
+          <h2 id="notes-h">Pinned right now</h2>
+          <p>Notes</p>
+        </div>
+        <ul class="notes">
+          <li class="note reveal">
+            <h3>Day job</h3>
+            <p>Research engineer on AI platforms at IBM Research. TCAP award for leadership of <a href="https://www.llm-d.ai" target="_blank" rel="noopener noreferrer">llm-d</a>, a <a href="https://www.cncf.io/projects/llm-d/" target="_blank" rel="noopener noreferrer">CNCF Sandbox project</a>, where I own parts of <a href="https://github.com/llm-d/llm-d-kv-cache" target="_blank" rel="noopener noreferrer">llm-d-kv-cache</a>.</p>
           </li>
-          <li><a href="https://scholar.google.co.il/citations?view_op=list_works&amp;hl=en&amp;user=_VMWNfcAAAAJ">Google Scholar</a></li>
-          <li><a href="https://guygir.itch.io">itch.io</a></li>
-          <li><a href="https://huggingface.co/Guygir">Hugging Face</a></li>
+          <li class="note reveal">
+            <h3>Thesis, in progress</h3>
+            <p>Scheduling Games with Strategic Job Durations, supervised by Tami Tamir. <a href="#publications" id="note-talk">Talk at Israel AGT Day 2026</a>.</p>
+          </li>
+          <li class="note reveal">
+            <h3>Off the clock</h3>
+            <p>I develop games (<a href="https://guygir.itch.io" target="_blank" rel="noopener noreferrer">itch.io</a>, <a href="https://klafi.vercel.app" target="_blank" rel="noopener noreferrer">Klafi</a>), review them on <a href="https://game-rev.vercel.app" target="_blank" rel="noopener noreferrer">GameRev</a>, and collect <a href="cards.html">Riftbound</a>.</p>
+          </li>
         </ul>
       </section>
 
-      <footer>
-        Research systems, playable ideas and a growing Riftbound binder.
-      </footer>
+      <section class="band" id="work" data-nav="Work" aria-labelledby="work-h">
+        <div class="head reveal">
+          <h2 id="work-h">Things I’ve made</h2>
+          <p>Selected work</p>
+        </div>
+        <div class="tabs reveal" id="tabs" role="tablist" aria-label="Project categories"></div>
+        <div class="work reveal">
+          <div class="comb" id="comb"></div>
+          <article class="detail" id="detail" aria-live="polite"></article>
+        </div>
+      </section>
+
+      <section class="band" id="publications" data-nav="Publications" aria-labelledby="pubs-h">
+        <div class="head reveal">
+          <h2 id="pubs-h">On paper</h2>
+          <p>Publications &amp; patent</p>
+        </div>
+        <ol class="pubs reveal">
+          <li>
+            <div class="where accent">Patent<b>2025</b></div>
+            <div><h3>Efficient Exponent Compression for Large AI Models</h3><p>US app. 19/365,918</p></div>
+            <div class="act"></div>
+          </li>
+          <li>
+            <div class="where">IEEE CLOUD<b>2025</b></div>
+            <div><h3>ZipNN: Lossless Compression for AI Models</h3><p>IBM Research · Streaming &amp; delta compression</p></div>
+            <div class="act"><a href="https://arxiv.org/abs/2411.05239" target="_blank" rel="noopener noreferrer">Paper ↗</a><a href="projects/zipnn.html">Note →</a></div>
+          </li>
+          <li>
+            <div class="where">VLDB<b>2025</b></div>
+            <div><h3>SkyStore: Cost-Optimized Object Storage Across Regions and Clouds</h3><p>IBM Research · Multi-cloud storage</p></div>
+            <div class="act"><a href="https://arxiv.org/abs/2502.20818" target="_blank" rel="noopener noreferrer">Paper ↗</a></div>
+          </li>
+          <li>
+            <div class="where">Talk<b>2026</b></div>
+            <div><h3>Scheduling Games with Strategic Job Durations</h3><p>Israel AGT Day 2026 · M.Sc. thesis in progress (with Tami Tamir)</p></div>
+            <div class="act"><span id="agt-slides">Slides soon</span></div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="band" id="activity" data-nav="Activity" aria-labelledby="act-h">
+        <div class="head reveal">
+          <h2 id="act-h">The last year, by day</h2>
+          <p>GitHub activity</p>
+        </div>
+        <div class="cal-wrap reveal"><div class="cal" id="cal" role="img" aria-label="GitHub contribution calendar"></div></div>
+        <p class="cal-note" id="cal-note"></p>
+      </section>
     </main>
-    <svg class="pulse-sky" id="pulse-sky" aria-hidden="true"></svg>
-    <svg class="sr-filters" aria-hidden="true">
-      <filter id="portrait-ink" color-interpolation-filters="sRGB">
-        <feColorMatrix type="saturate" values="0" />
-        <feComponentTransfer>
-          <feFuncR type="table" tableValues="0.965 0.098" />
-          <feFuncG type="table" tableValues="0.953 0.082" />
-          <feFuncB type="table" tableValues="0.925 0.071" />
-        </feComponentTransfer>
-      </filter>
-    </svg>
 
-    <nav class="dock" id="dock" aria-label="Page">
-      <a href="#gallery" data-dock="work">Work</a>
-      <a href="#games" data-dock="games">Games</a>
-      <a href="#projects" data-dock="projects">Projects</a>
-      <a href="#about" data-dock="about">About</a>
-      <a href="#contact" data-dock="contact">Contact</a>
-    </nav>
+    <footer class="contact" id="contact" data-nav="Contact">
+      <h2>Say hello</h2>
+      <a class="mail" href="mailto:guygir@gmail.com">guygir@gmail.com</a>
+      <ul>
+        <li><a href="https://www.linkedin.com/in/guy-girmonsky-661b61247/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></li>
+        <li><a href="https://github.com/guygir" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+        <li><a href="https://scholar.google.co.il/citations?view_op=list_works&amp;hl=en&amp;user=_VMWNfcAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a></li>
+        <li><a href="https://guygir.itch.io" target="_blank" rel="noopener noreferrer">itch.io ↗</a></li>
+        <li><a href="cards.html">Riftbound binder</a></li>
+        <li><a href="assets/Guy_Girmonsky_CV.pdf">CV (PDF)</a></li>
+      </ul>
+      <small>Guy Girmonsky · Research systems, playable ideas and a growing Riftbound binder.</small>
+    </footer>
 
-    <div class="inspect" id="inspect" hidden>
-      <button type="button" class="inspect-dim" data-close tabindex="-1" aria-label="Close"></button>
-      <article class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
-        <p class="sheet-file" id="sheet-file"></p>
-        <span class="sheet-stamp" id="sheet-stamp"></span>
-        <figure class="sheet-frame" id="sheet-frame">
-          <img id="sheet-img" alt="" width="1600" height="1000" />
-        </figure>
-        <div class="sheet-thumbs" id="sheet-thumbs" hidden></div>
-        <h2 id="sheet-title"></h2>
-        <p class="sheet-detail" id="sheet-detail"></p>
-        <p class="sheet-story" id="sheet-story"></p>
-        <p class="sheet-talk" id="sheet-talk" hidden></p>
-        <div class="sheet-bar">
-          <button type="button" id="sheet-prev">Prev</button>
-          <a id="sheet-enter" target="_blank" rel="noopener noreferrer">Open</a>
-          <button type="button" id="sheet-next">Next</button>
-        </div>
-        <button type="button" class="sheet-close" data-close>Close</button>
-      </article>
-    </div>
+    <nav class="dots" id="dots" aria-label="Sections"></nav>
 
-    <script src="js/data.js?v=20261021a"></script>
-    <script src="js/timeline.js?v=20261021a"></script>
-    <script src="js/activity.js?v=20261010a"></script>
-    <script src="js/app.js?v=20261021a"></script>
-    <script src="js/pulse.js?v=20261010a"></script>
-    <script src="js/strips.js?v=20261010a"></script>
+    <div class="print-cv" id="print-cv"></div>
+
+    <script src="js/data.js?v=20261215c"></script>
+    <script src="js/timeline.js?v=20261215c"></script>
+    <script src="js/activity.js?v=20261215c"></script>
+    <script src="js/contributions.js?v=20261215c"></script>
+    <script src="js/home.js?v=20261215c"></script>
   </body>
 </html>
