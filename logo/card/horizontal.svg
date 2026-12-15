@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 256">
+  <title>Guy Girmonsky</title>
+  <g>
+    <rect x="28" y="22" width="200" height="212" rx="18" fill="#191512"/>
+    <path fill="#B42318" d="M140 38 H212 V110 Z"/>
+    <path fill="#F6F3EC" d="M44 38 H140 L212 110 V216 H44 Z"/>
+    <g transform="translate(128 165.4) scale(0.52) translate(-128 -122)">
+      
+    <rect x="46" y="40" width="164" height="40" rx="5" fill="#191512"/>
+    <rect x="46" y="40" width="40" height="164" rx="5" fill="#191512"/>
+    <rect x="46" y="102" width="102" height="40" rx="5" fill="#191512"/>
+    <rect x="46" y="164" width="164" height="40" rx="5" fill="#191512"/>
+    <rect x="170" y="102" width="40" height="102" rx="5" fill="#191512"/>
+
+    </g>
+  </g>
+  <text x="276" y="118" fill="#191512" font-family="Fraunces, Palatino, Georgia, serif" font-size="52">Guy Girmonsky</text>
+  <text x="278" y="158" fill="#B42318" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="16" letter-spacing="2.8">RESEARCH &amp; GAMES</text>
+</svg>

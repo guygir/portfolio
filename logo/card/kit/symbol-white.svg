@@ -1,0 +1,15 @@
+<svg fill="#ffffff" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256"><title>Guy Girmonsky</title>
+  
+  <rect x="28" y="22" width="200" height="212" rx="18" fill="#ffffff"/>
+  <path fill="#ffffff" d="M140 38 H212 V110 Z"/>
+  <path fill="#ffffff" d="M44 38 H140 L212 110 V216 H44 Z"/>
+  <g transform="translate(128 165.4) scale(0.52) translate(-128 -122)">
+    
+    <rect x="46" y="40" width="164" height="40" rx="5" fill="#ffffff"/>
+    <rect x="46" y="40" width="40" height="164" rx="5" fill="#ffffff"/>
+    <rect x="46" y="102" width="102" height="40" rx="5" fill="#ffffff"/>
+    <rect x="46" y="164" width="164" height="40" rx="5" fill="#ffffff"/>
+    <rect x="170" y="102" width="40" height="102" rx="5" fill="#ffffff"/>
+
+  </g>
+</svg>
