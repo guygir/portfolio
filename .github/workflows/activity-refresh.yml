@@ -5,6 +5,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: site-data-refresh
 jobs:
   refresh:
     runs-on: ubuntu-latest
