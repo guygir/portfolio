@@ -35,10 +35,12 @@
 
   /* ---------- Header ---------- */
   var copies = sum(cards, function (c) { return c.qty; });
-  document.getElementById("stat-total").textContent = money(sum(cards, value));
+  var pf = data.portfolio;
+  document.getElementById("stat-total").textContent = money(pf ? pf.value : sum(cards, value));
   var count = document.getElementById("stat-count");
-  count.textContent = String(cards.length);
-  if (copies !== cards.length) count.appendChild(el("small", "", copies + " with duplicates"));
+  count.textContent = String(pf ? pf.cards : cards.length);
+  if (pf) count.appendChild(el("small", "", (pf.sealed ? "plus " + pf.sealed + " sealed · " : "") + "top " + cards.length + " shown"));
+  else if (copies !== cards.length) count.appendChild(el("small", "", copies + " with duplicates"));
   document.getElementById("stat-date").textContent = niceDate(data.updated);
   document.getElementById("stats").hidden = false;
   document.getElementById("foot-note").textContent =
