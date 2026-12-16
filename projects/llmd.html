@@ -9,46 +9,10 @@
     <link rel="icon" href="../logo/card/kit/favicon.ico" sizes="48x48" />
     <link rel="icon" href="../logo/card/kit/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="../logo/card/kit/apple-touch-icon.png" />
-    <link rel="preload" href="../fonts/kalam-latin-400.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="../fonts/kalam-latin-700.woff2" as="font" type="font/woff2" crossorigin />
-    <script>
-      (function () {
-        function parseStyle(value) {
-          if (value === "sketch" || value === "1") return "sketch";
-          if (value === "clean" || value === "0") return "clean";
-          return "";
-        }
-        function parseHand(value) {
-          if (value === "1" || value === "hand") return "1";
-          if (value === "0" || value === "readable" || value === "sans") return "0";
-          return "";
-        }
-        var style = "clean";
-        var hand = "0";
-        var debug = "0";
-        try {
-          var params = new URLSearchParams(location.search);
-          style = parseStyle(params.get("style"));
-          if (!style) {
-            var v2 = params.get("v2");
-            if (v2 !== null) style = parseStyle(v2) || (v2 === "false" ? "clean" : "sketch");
-          }
-          if (!style) style = parseStyle(localStorage.getItem("explore-style"));
-          if (!style) style = "clean";
-          hand = parseHand(params.get("hand"));
-          if (!hand) hand = parseHand(localStorage.getItem("explore-hand"));
-          if (!hand) hand = "0";
-          var dq = params.get("debug");
-          if (dq === "1" || dq === "0") debug = dq;
-          else if (localStorage.getItem("debug-open") === "1") debug = "1";
-        } catch (err) {}
-        document.documentElement.setAttribute("data-style", style);
-        document.documentElement.setAttribute("data-hand", hand);
-        document.documentElement.setAttribute("data-debug", debug);
-      })();
-    </script>
+    <link rel="preload" href="../fonts/fraunces-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="../css/styles.css?v=20261021a" />
     <link rel="stylesheet" href="../css/explore.css?v=20261021a" />
+    <link rel="stylesheet" href="../css/note.css?v=20261216j" />
   </head>
   <body class="explore">
     <svg class="sr-filters" aria-hidden="true">
@@ -63,22 +27,6 @@
     </svg>
 
     <a class="skip" href="#note">Skip to note</a>
-
-    <aside id="debug-bar" class="debug-bar">
-      <button type="button" class="debug-chip" data-debug-toggle aria-expanded="false" aria-controls="debug-panel">Debug</button>
-      <div id="debug-panel" class="debug-panel" hidden>
-        <div class="debug-group" role="radiogroup" aria-label="Explore version">
-          <span class="debug-label">Version</span>
-          <button type="button" role="radio" data-style="clean" aria-checked="true">Clean</button>
-          <button type="button" role="radio" data-style="sketch" aria-checked="false">Sketch</button>
-        </div>
-        <div class="debug-group" role="radiogroup" aria-label="Body font">
-          <span class="debug-label">Body</span>
-          <button type="button" role="radio" data-hand="0" aria-checked="true">Readable</button>
-          <button type="button" role="radio" data-hand="1" aria-checked="false">Hand</button>
-        </div>
-      </div>
-    </aside>
 
     <main class="explore-page" id="note">
       <a class="explore-back" href="../index.html">← Back to the board</a>
@@ -193,137 +141,5 @@
         </section>
       </div>
     </main>
-    <script>
-      (function () {
-        var STYLE_KEY = "explore-style";
-        var HAND_KEY = "explore-hand";
-        var DEBUG_KEY = "debug-open";
-
-        function parseStyle(value) {
-          if (value === "sketch" || value === "1") return "sketch";
-          if (value === "clean" || value === "0") return "clean";
-          return "";
-        }
-
-        function parseHand(value) {
-          if (value === "1" || value === "hand") return "1";
-          if (value === "0" || value === "readable" || value === "sans") return "0";
-          return "";
-        }
-
-        function currentStyle() {
-          return parseStyle(document.documentElement.getAttribute("data-style")) || "clean";
-        }
-
-        function currentHand() {
-          return parseHand(document.documentElement.getAttribute("data-hand")) || "0";
-        }
-
-        function debugOpen() {
-          return document.documentElement.getAttribute("data-debug") === "1";
-        }
-
-        function persistUrl() {
-          var params = new URLSearchParams(location.search);
-          var style = currentStyle();
-          var hand = currentHand();
-          params.delete("v2");
-          if (style === "clean") params.delete("style");
-          else params.set("style", "sketch");
-          if (hand === "0") params.delete("hand");
-          else params.set("hand", "1");
-          if (!debugOpen()) params.delete("debug");
-          else params.set("debug", "1");
-          var search = params.toString();
-          history.replaceState(null, "", location.pathname + (search ? "?" + search : "") + location.hash);
-        }
-
-        function writeStyle(next) {
-          var style = parseStyle(next) || "clean";
-          document.documentElement.setAttribute("data-style", style);
-          try { localStorage.setItem(STYLE_KEY, style); } catch (err) {}
-          persistUrl();
-          syncControls();
-        }
-
-        function writeHand(next) {
-          var hand = parseHand(next) || "0";
-          document.documentElement.setAttribute("data-hand", hand);
-          try { localStorage.setItem(HAND_KEY, hand); } catch (err) {}
-          persistUrl();
-          syncControls();
-        }
-
-        function writeDebug(open) {
-          var next = open ? "1" : "0";
-          document.documentElement.setAttribute("data-debug", next);
-          try { localStorage.setItem(DEBUG_KEY, next); } catch (err) {}
-          persistUrl();
-          syncControls();
-        }
-
-        function syncControls() {
-          var style = currentStyle();
-          var hand = currentHand();
-          var open = debugOpen();
-          document.querySelectorAll("[data-style]").forEach(function (btn) {
-            btn.setAttribute("aria-checked", btn.getAttribute("data-style") === style ? "true" : "false");
-          });
-          document.querySelectorAll("[data-hand]").forEach(function (btn) {
-            btn.setAttribute("aria-checked", btn.getAttribute("data-hand") === hand ? "true" : "false");
-          });
-          var chip = document.querySelector("[data-debug-toggle]");
-          var panel = document.getElementById("debug-panel");
-          if (chip) chip.setAttribute("aria-expanded", open ? "true" : "false");
-          if (panel) panel.hidden = !open;
-        }
-
-        function bindDebug() {
-          var bar = document.getElementById("debug-bar");
-          if (!bar || bar.dataset.bound) return;
-          bar.dataset.bound = "1";
-          bar.addEventListener("click", function (event) {
-            if (event.target.closest("[data-debug-toggle]")) {
-              writeDebug(!debugOpen());
-              return;
-            }
-            var styleBtn = event.target.closest("[data-style]");
-            if (styleBtn) {
-              writeStyle(styleBtn.getAttribute("data-style"));
-              return;
-            }
-            var handBtn = event.target.closest("[data-hand]");
-            if (handBtn) {
-              writeHand(handBtn.getAttribute("data-hand"));
-            }
-          });
-          bar.addEventListener("keydown", function (event) {
-            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-            var group = event.target.closest("[role='radiogroup']");
-            if (!group) return;
-            var buttons = Array.prototype.slice.call(group.querySelectorAll("[role='radio']"));
-            var index = buttons.indexOf(event.target);
-            if (index < 0) return;
-            event.preventDefault();
-            var next = event.key === "ArrowRight"
-              ? buttons[(index + 1) % buttons.length]
-              : buttons[(index - 1 + buttons.length) % buttons.length];
-            next.focus();
-            next.click();
-          });
-        }
-
-        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          document.documentElement.classList.add("ink-draw");
-        }
-
-        try { localStorage.setItem(STYLE_KEY, currentStyle()); } catch (err) {}
-        try { localStorage.setItem(HAND_KEY, currentHand()); } catch (err) {}
-        try { localStorage.setItem(DEBUG_KEY, debugOpen() ? "1" : "0"); } catch (err) {}
-        persistUrl();
-        bindDebug();
-        syncControls();
-      })();
-    </script>
   </body>
 </html>
