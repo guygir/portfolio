@@ -128,7 +128,28 @@
   const itemsOf = (c) => c.groups.reduce((all, g) => all.concat(g.list()), []);
   const catOf = (it) => CATS.find((c) => itemsOf(c).includes(it));
   let cat = null;
-  function showCat(key, keep) {
+  /* When the panel or the honeycomb changes height, slide the content below instead of letting it jump. */
+  const workBox = document.querySelector(".work");
+  let depth = 0, slideEnd = null;
+  function slide(fn) {
+    if (depth || !workBox || matchMedia("(prefers-reduced-motion: reduce)").matches) return fn();
+    const from = workBox.getBoundingClientRect().height;
+    depth++;
+    try { fn(); } finally { depth--; }
+    clearTimeout(slideEnd);
+    workBox.style.transition = "none";
+    workBox.style.height = "";
+    const to = workBox.getBoundingClientRect().height;
+    if (Math.abs(to - from) < 1) return;
+    workBox.style.height = from + "px";
+    void workBox.offsetHeight;
+    workBox.style.transition = "height 320ms cubic-bezier(0.2, 0.7, 0.2, 1)";
+    workBox.style.height = to + "px";
+    slideEnd = setTimeout(() => { workBox.style.transition = ""; workBox.style.height = ""; }, 360);
+  }
+  function showCat(key, keep) { slide(() => showCatNow(key, keep)); }
+  function pick(id, quiet) { slide(() => pickNow(id, quiet)); }
+  function showCatNow(key, keep) {
     const c = CATS.find((x) => x.key === key);
     if (!c) return;
     cat = key;
@@ -147,7 +168,7 @@
     const first = itemsOf(c)[0];
     if (!keep && first) pick(first.id);
   }
-  function pick(id, quiet) {
+  function pickNow(id, quiet) {
     const it = byId(id);
     if (!it) return;
     const cur = CATS.find((x) => x.key === cat);
