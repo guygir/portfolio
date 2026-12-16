@@ -165,7 +165,7 @@
       (it.hover && it.hover !== it.cover ? '<img src="' + esc(img(it.hover)) + '" alt="" />' : "") + "</figure>" +
       '<div class="tag">' + esc(TAGS[it.section] || it.tag) + (it.status === "archive" ? " · Archive" : "") + "</div>" +
       "<h3>" + esc(it.title) + "</h3>" +
-      "<p>" + esc(it.blurb) + "</p>" +
+      "<p>" + esc(it.blurb + (it.more ? " " + it.more : "")) + "</p>" +
       (it.detail ? '<p class="meta">' + esc(it.detail) + "</p>" : "") +
       (links.length ? '<div class="links">' + links.join("") + "</div>" : "");
     if (!quiet) { detail.classList.remove("swap"); void detail.offsetWidth; detail.classList.add("swap"); }
