@@ -3,7 +3,7 @@ window.TIMELINE = {
     {
       year: "2024–",
       title: "IBM Research",
-      detail: "Research student 2024–25. Research Engineer since 2026. AI platforms.",
+      detail: "AI Platforms Research Engineer. Research student 2024–25, Research Engineer since 2026.",
       award: "TCAP award for leadership of the llm-d open-source project.",
       note: "Code owner of preprocessing and the PVC evictor in llm-d-kv-cache.",
       link: "https://github.com/llm-d/llm-d-kv-cache",
@@ -12,13 +12,16 @@ window.TIMELINE = {
     {
       year: "2023–",
       title: "Reichman University, M.Sc. CS",
-      detail: "M.Sc. in Computer Science, in progress.",
+      detail: "M.Sc. in Computer Science, in progress. GPA 97.",
       source: "CV; index.html intro",
     },
     {
       year: "2026",
       title: "Scheduling Games",
-      detail: "Thesis (in progress): Scheduling Games with Strategic Job Durations (Algorithmic Game Theory), advisor Tami Tamir. Talk at Israel AGT Day 2026. ISTRC 2025–26 scholarship.",
+      title2: "Scheduling Games with Strategic Job Durations",
+      detail: "M.Sc. thesis in Algorithmic Game Theory, advised by Tami Tamir. Each job chooses both a machine and how long it runs.",
+      award: "ISTRC 2025–26 scholarship",
+      note: "Awarded by the Israeli Smart Transportation Research Center.",
       talk: "Talk at Israel AGT Day 2026",
       slides: "assets/agt-day-2026.pdf",
       source: "js/data.js (iagt)",
@@ -50,13 +53,13 @@ window.TIMELINE = {
     {
       year: "2021–23",
       title: "Research & Teaching Assistant, TAU",
-      detail: "Computational Models and Complexity.",
+      detail: "Teaching: the Computational Models and Complexity courses (CS B.Sc.). Research: Python scripts and data analysis for a matching problem.",
       source: "CV",
     },
     {
       year: "2019–23",
       title: "Tel Aviv University, B.Sc.",
-      detail: "Computer Science and Mathematics.",
+      detail: "Computer Science and Mathematics. GPA 87.",
       source: "CV",
     },
     {

@@ -52,25 +52,33 @@
   const award = ibm.award
     ? '<p class="award"><b>' + esc(ibm.award) + "</b>" + esc(ibm.note || "") + (ibm.link ? " " + ext(ibm.link, "Repo ↗") : "") + "</p>"
     : "";
+  const pickLink = (id, text) => '<a href="#work" data-pick="' + id + '">' + text + "</a>";
+  const ibmSum = '<ul class="tl-sum">' +
+    "<li><b>2 papers</b><span>" + pickLink("zipnn", "ZipNN") + " (IEEE CLOUD 2025) · " + pickLink("skystore", "SkyStore") + " (VLDB 2025)</span></li>" +
+    '<li><b>1 patent</b><span><a href="#publications">Efficient Exponent Compression for Large AI Models</a></span></li>' +
+    "<li><b>Now</b><span>" + pickLink("llmd", "llm-d") + ": distributed LLM inference on Kubernetes</span></li></ul>";
+  const thesisAward = thesis.award ? '<p class="award"><b>' + esc(thesis.award) + "</b>" + esc(thesis.note || "") + "</p>" : "";
+  const itch = ITEMS.filter((it) => /itch\.io\//.test(it.href || "")).length;
   let e;
   /* Work. Labels read: year, title, company. */
-  e = find(/Pepperi/); addNode("is-main", START, MY, e.year, "Technical consultant", "Pepperi", entryCard(e), 250);
+  e = find(/Pepperi/); addNode("is-main", START, MY, e.year, "Technical Consultant", "Pepperi", entryCard(e), 250);
   e = find(/Teaching Assistant/); addNode("is-main", YR[2021], MY, e.year, "Teaching & Research Assistant", "Tel Aviv University", entryCard(e), 360);
   e = find(/Club Tech/); addNode("is-main flip", YR[2023], MY, e.year, "Unity Developer", "Club Tech", entryCard(e), 470);
   const showDefault = addNode("is-main flip is-now", YR[2024], MY, ibm.year + " · current", "AI Platforms Research Engineer", "IBM Research",
-    { yr: "Current · " + ibm.year, title: ibm.title, text: ibm.detail, more: award }, 580);
+    { yr: "Current · " + ibm.year, title: ibm.title, text: ibm.detail, more: ibmSum + award }, 580);
   /* Studies */
   e = find(/B\.Sc/); addNode("is-thesis", YR[2019], TY, e.year, "B.Sc. CS & Math", "Tel Aviv University", entryCard(e), 700);
   e = find(/Reichman/); addNode("is-thesis", YR[2023], TY, e.year, "M.Sc. CS", "Reichman University", entryCard(e), 810);
   addNode("is-thesis", YR[2025], TY, "In progress", "M.Sc. thesis", "Scheduling Games",
-    { yr: "Thesis · in progress", title: thesis.title, text: thesis.detail, more: line('<a href="#work" data-pick="iagt">See it below ↓</a>') }, 920);
+    { yr: "Thesis · in progress", title: thesis.title2 || thesis.title, text: thesis.detail, more: thesisAward + line('<a href="#work" data-pick="iagt">See it below ↓</a>') }, 920);
   addNode("is-thesis flip", YR[2026], TY, thesis.year, "Talk", "Israel AGT Day",
-    { yr: thesis.year, title: thesis.talk || "Talk", text: "A talk from the thesis, supervised by Tami Tamir.", more: slidesHTML ? line(slidesHTML) : "" }, 1030);
-  /* Games & play */
+    { yr: thesis.year, title: thesis.talk || "Talk", text: "A talk about my thesis, at Israel AGT Day, January 2026.", more: slidesHTML ? line(slidesHTML) : "" }, 1030);
+  /* Games */
   if (galaxy) {
-    addNode("is-branch", YR[2019], GY, "2019", "First game", "itch.io",
-      { yr: "March 2019", title: galaxy.title, text: galaxy.blurb,
-        more: line(ext("https://guygir.itch.io", "All games on itch.io ↗") + ' &nbsp; <a href="#work" data-pick="galaxy">See it below ↓</a>') }, 700);
+    addNode("is-branch", YR[2019], GY, "2019–", itch + " games", "itch.io",
+      { yr: "Since March 2019", title: itch + " games on itch.io",
+        text: "Self-taught in Unity and C#. " + galaxy.title + " was the first, in March 2019; " + (itch - 1) + " more followed.",
+        more: line(ext("https://guygir.itch.io", "All games on itch.io ↗") + ' &nbsp; <a href="#work" data-pick="galaxy">See them below ↓</a>') }, 700);
   }
   const gameNode = (id, x, yr, when, what, flip, delay) => {
     const it = byId(id);
@@ -287,7 +295,7 @@
     const art = st ? st[1] : '<text x="50" y="54" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">' + esc((it.icon && it.icon.initials) || it.title.slice(0, 2)) + "</text>";
     return '<button type="button" class="hex" data-id="' + esc(it.id) + '" aria-pressed="false" aria-label="' + esc(it.title + " — " + it.blurb) + '" style="--c:' + esc(color) + '">' +
       '<span class="face"><svg viewBox="0 0 100 115" aria-hidden="true">' + art + '<path d="M0 76H100V115H0Z" fill="rgba(20,22,28,0.82)"/></svg></span>' +
-      '<span class="name' + (it.title.length > 11 ? " long" : "") + '">' + esc(it.title) + "</span></button>";
+      '<span class="name' + ((it.short || it.title).length > 11 ? " long" : "") + '">' + esc(it.short || it.title) + "</span></button>";
   };
   tabs.innerHTML = CATS.map((c) =>
     '<button type="button" role="tab" data-cat="' + c.key + '" aria-selected="false">' + c.label + "<span>" + itemsOf(c).length + "</span></button>").join("");
