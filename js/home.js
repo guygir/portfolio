@@ -72,7 +72,7 @@
   const ext = (href, text) => '<a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + text + "</a>";
   const slidesHTML = thesis.slides ? '<a href="' + esc(thesis.slides) + '">Slides (PDF) ↓</a>' : "";
   const award = ibm.award
-    ? '<p class="award"><b>' + esc(ibm.award) + "</b>" + esc(ibm.note || "") + (ibm.link ? " " + ext(ibm.link, "Repo ↗") : "") + "</p>"
+    ? '<p class="award"><b>' + esc(ibm.award) + "</b>" + esc(ibm.note || "") + (ibm.link ? " " + ext(ibm.link, "llm-d-kv-cache repo ↗") : "") + "</p>"
     : "";
   const pickLink = (id, text) => '<a href="#work" data-pick="' + id + '">' + text + "</a>";
   const ibmSum = '<ul class="tl-sum">' +

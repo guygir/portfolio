@@ -5,7 +5,6 @@ window.TIMELINE = {
       title: "IBM Research",
       detail: "AI Platforms Research Engineer.",
       award: "TCAP award for leadership of the llm-d open-source project.",
-      note: "Code owner of preprocessing and the PVC evictor in llm-d-kv-cache.",
       link: "https://github.com/llm-d/llm-d-kv-cache",
       source: "CV; index.html intro",
     },
