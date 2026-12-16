@@ -181,7 +181,7 @@
     document.querySelectorAll("[data-id]").forEach((el) => el.setAttribute("aria-pressed", String(el.dataset.id === id)));
     detail.style.setProperty("--accent", it.accentInk || it.accent || "");
     const links = [];
-    if (it.explore) links.push('<a href="' + esc(img(it.explore)) + '">Read the note →</a>');
+    if (it.explore) links.push('<a href="' + esc(img(it.explore)) + '">Learn more →</a>');
     if (it.href) links.push('<a href="' + esc(it.href) + '" target="_blank" rel="noopener noreferrer">Open project ↗</a>');
     if (it.award) links.push('<a href="' + esc(it.award.href) + '" target="_blank" rel="noopener noreferrer">' + esc(it.award.text) + "</a>");
     if (it.slides) links.push('<a href="' + esc(it.slides) + '">Slides ↓</a>');
@@ -313,6 +313,8 @@
     hrcc: ["#7E57C2",
       '<rect x="25" y="28" width="28" height="41" rx="4" fill="#fff"/><path d="M39 36v14M32 43h14" stroke="' + RED + '" stroke-width="4.500" stroke-linecap="round"/><rect x="35" y="57" width="8" height="12" fill="#C5CAD3"/>' +
       '<path d="M56 44h8M56 56h8" stroke="#fff" stroke-width="2.600" stroke-linecap="round"/><circle cx="70" cy="42" r="6.500" fill="' + SUN + '"/><circle cx="70" cy="57" r="6.500" fill="#fff"/><path d="M70 48.500v2" stroke="#fff" stroke-width="2.600"/>'],
+    navaltora: ["#F3EEE3",
+      '<g transform="translate(50 41) scale(0.47) translate(-60 -60)"><circle cx="60" cy="60" r="58" fill="#1f2f5c"/><circle cx="60" cy="60" r="49" fill="none" stroke="#fff" stroke-width="9"/><circle cx="60" cy="60" r="49" fill="none" stroke="#c8973a" stroke-width="9" stroke-dasharray="12.83 12.83"/><circle cx="60" cy="60" r="29" fill="none" stroke="#7fa3e0" stroke-width="5" stroke-dasharray="7.59 7.59"/><g stroke="#31457e" stroke-width="1.2"><line x1="60" y1="60" x2="60" y2="20"/><line x1="60" y1="60" x2="94.6" y2="40"/><line x1="60" y1="60" x2="94.6" y2="80"/><line x1="60" y1="60" x2="60" y2="100"/><line x1="60" y1="60" x2="25.4" y2="80"/><line x1="60" y1="60" x2="25.4" y2="40"/></g><circle cx="60" cy="60" r="11" fill="#c8973a"/><circle cx="60" cy="60" r="3" fill="#1f2f5c"/></g>'],
   };
   const hexHTML = (it) => {
     const st = STICKER[it.id];

@@ -51,7 +51,7 @@
     <link rel="stylesheet" href="../css/explore.css?v=20261021a" />
     <style>
       .note-shot { margin: var(--space-16, 16px) 0 0; }
-      .note-shot img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); background: #faf7f0; }
+      .note-shot img { display: block; width: 100%; max-width: 460px; margin: 0 auto; height: auto; border: 2px solid var(--ink); background: #faf7f0; }
       .note-shot figcaption { margin-top: 8px; font-size: 0.85em; opacity: 0.75; }
       .note ol.steps { padding-left: 1.2em; }
       .note ol.steps li { margin-bottom: 0.5em; }
@@ -93,7 +93,7 @@
 
       <header class="explore-hero">
         <p class="venue-sticky sketch-only">Side project</p>
-        <p class="explore-kicker">Side project · Satire web app · About a 4-minute read</p>
+        <p class="explore-kicker">Side project · Satire web app · 2-minute read</p>
         <h1>NavalTora</h1>
         <p class="explore-sub">
           Say what you did. Get a real verse that “permits” it.
@@ -112,51 +112,38 @@
           <h2><span class="mark mark-1">What it is</span></h2>
           <p>
             <a href="https://navaltora.vercel.app">NavalTora</a> (נבל ברשות התורה) is a Hebrew satire site.
-            You type something you did: broke up over WhatsApp, took pens from the office, skipped the gym.
-            It answers with a real verse, mishnah or Talmudic saying that mock-excuses it, and a mock-solemn ruling stamped “permitted”.
-          </p>
-          <p>
-            <a href="https://he.wikipedia.org/wiki/נבל_ברשות_התורה">The name</a> is an old phrase for someone who behaves badly while staying inside the letter of the law.
-            The site hands you the letter of the law on request.
+            You type something you did. It answers with a real verse, mishnah or Talmudic saying that mock-excuses it, plus a mock-solemn ruling.
+            The quotes are real and the rulings are written in advance: no text is generated when you ask.
           </p>
           <figure class="note-shot">
-            <img src="../images/hover/navaltora-play.jpg" alt="NavalTora answering “I hit snooze five times” with Proverbs 6:10 and a ruling, under a red wax seal reading “permitted”." width="1600" height="1000" loading="lazy" />
-            <figcaption>
-              “I hit snooze five times” gets Proverbs 6:10: “a little sleep, a little slumber, a little folding of the hands to rest”.
-              The ruling notes that “a little” appears three times, so one snooze cannot be enough.
-            </figcaption>
+            <img src="../images/hover/navaltora-answer.jpg" alt="NavalTora answering “I hit snooze five times” with Proverbs 6:10 and a ruling, under a red wax seal reading “permitted”." width="1200" height="1263" loading="lazy" />
           </figure>
         </article>
 
         <article class="note">
           <p class="note-num" aria-hidden="true">2</p>
-          <h2><span class="mark mark-2">The one rule</span></h2>
-          <p>
-            The joke only works if the citation is real. A made-up verse is not satire, it is just wrong, and in this subject people notice.
-          </p>
-          <p>
-            So I set one rule before writing any code: no text is generated when you ask. Every quote and every ruling on the site was written or picked in advance.
-            The only open question at run time is which one fits your deed.
-          </p>
+          <h2><span class="mark mark-2">Architecture</span></h2>
+          <ul>
+            <li><strong>Content:</strong> 259 hand-picked sources, each with its quote, meaning, the situations it could “excuse”, and a pre-written ruling.</li>
+            <li><strong>Front end:</strong> one static HTML file. No framework, no build step.</li>
+            <li><strong>Server:</strong> one small function that holds the key and does the matching.</li>
+            <li><strong>Storage:</strong> Redis, for the answer cache and the daily counters.</li>
+          </ul>
         </article>
 
         <article class="note">
           <p class="note-num" aria-hidden="true">3</p>
-          <h2><span class="mark mark-3">What is in the box</span></h2>
+          <h2><span class="mark mark-3">Why Jev</span></h2>
           <ul>
-            <li><strong>Content:</strong> 259 hand-picked sources. Each has the Hebrew quote, its plain meaning, a list of situations it could “excuse”, and one or two pre-written rulings.</li>
-            <li><strong>Front end:</strong> one static HTML file. No framework, no build step.</li>
-            <li><strong>Server:</strong> one small function that holds the API key and does the matching.</li>
-            <li><strong>Storage:</strong> a Redis database for the answer cache and the daily counters.</li>
+            <li><strong>A classifier</strong> needs labelled deed-to-verse pairs. None exist.</li>
+            <li><strong>An LLM</strong> can invent a verse, and the joke only works if the citation is real. It also costs many times more.</li>
+            <li><strong><a href="https://typesafe.ai">TypeSafe</a>’s Jev</strong> only selects among the options it is given, so it cannot invent anything.</li>
           </ul>
         </article>
 
         <article class="note note-flow">
           <p class="note-num" aria-hidden="true">4</p>
-          <h2><span class="mark mark-1">How a deed finds its verse</span></h2>
-          <p>
-            Matching is done by <a href="https://typesafe.ai">TypeSafe</a>’s Jev model. It answers typed questions with probabilities and cannot write text.
-          </p>
+          <h2><span class="mark mark-1">How a deed is matched</span></h2>
           <div class="flow" aria-hidden="true">
             <div class="flow-step"><strong>1</strong><span>Fit: 259 yes/no questions</span></div>
             <svg class="flow-arrow" viewBox="0 0 28 28"><path class="draw-line" d="M3 15 C10 12, 16 18, 22 14 M16 8 L23 14 L16 21" /></svg>
@@ -165,66 +152,45 @@
             <div class="flow-step"><strong>3</strong><span>Pick the ruling</span></div>
           </div>
           <ol class="steps">
-            <li><strong>Fit.</strong> One request asks 259 yes/no questions at once, one per source: does this deed fit these situations? Each gets a probability. Sources under 0.7 are dropped and the best six go on.</li>
-            <li><strong>Compare.</strong> Several sources usually pass with almost the same score. A second request puts the shortlist side by side and asks which one the deed is the clearest example of. That sets the order.</li>
-            <li><strong>Ruling.</strong> Some sources have a specific ruling and a generic one. One more yes/no question decides which applies.</li>
-            <li><strong>Fallback.</strong> If nothing reaches 0.7, the site shows a catch-all source, “judge every person favourably”, and labels it as the fallback. A weak match is never passed off as a real one.</li>
+            <li><strong>Fit.</strong> One request asks 259 yes/no questions, one per source. Sources under 0.7 are dropped; the best six go on.</li>
+            <li><strong>Compare.</strong> A second request puts the shortlist side by side and asks which the deed is the clearest example of.</li>
+            <li><strong>Ruling.</strong> Where a source has a specific and a generic ruling, one more yes/no question picks between them.</li>
+            <li><strong>Fallback.</strong> If nothing reaches 0.7, a catch-all source is shown and labelled as such.</li>
           </ol>
         </article>
 
         <article class="note">
           <p class="note-num" aria-hidden="true">5</p>
-          <h2><span class="mark mark-2">Why not the obvious tools</span></h2>
+          <h2><span class="mark mark-2">Trade-offs</span></h2>
           <ul>
-            <li><strong>A classifier</strong> needs labelled deed-to-verse pairs. None exist.</li>
-            <li><strong>An LLM</strong> can invent a verse, which breaks the one rule. It also costs many times more per question.</li>
-            <li><strong>A selection-only model</strong> can only choose among the options it is given, so it has nothing to invent. A deed costs about a tenth of a US cent.</li>
+            <li><strong>Fixed rulings:</strong> reliable and cheap, but never tailored to the exact deed.</li>
+            <li><strong>Coverage:</strong> 259 sources; anything outside them gets the catch-all.</li>
+            <li><strong>No pre-filtering:</strong> every source is asked about on every deed. Fine at this size, and no search step that could miss the right source. It would need rethinking at thousands.</li>
           </ul>
         </article>
 
         <article class="note">
           <p class="note-num" aria-hidden="true">6</p>
-          <h2><span class="mark mark-3">Keeping it honest and cheap</span></h2>
+          <h2><span class="mark mark-3">Cost controls</span></h2>
           <ul>
-            <li><strong>Quotes are checked.</strong> A script compares every quote against the source text from the Sefaria export, letter by letter, ignoring vowel points.</li>
-            <li><strong>Shared cache.</strong> Answers are cached for all visitors for 30 days. Editing the sources or the questions retires old answers automatically.</li>
-            <li><strong>Daily limits.</strong> 10 questions per visitor, and 1,000 paid lookups across the site: about a dollar on the worst day.</li>
-            <li><strong>Fails closed.</strong> Without its database the site refuses to answer, so it never runs unprotected.</li>
+            <li><strong>Cache:</strong> shared by all visitors, kept 30 days.</li>
+            <li><strong>Limits:</strong> 10 questions per visitor per day, 1,000 paid lookups site-wide: about $1 at worst.</li>
+            <li><strong>Fails closed:</strong> with no database, the site refuses to answer.</li>
           </ul>
-        </article>
-
-        <article class="note note-wide">
-          <p class="note-num" aria-hidden="true">7</p>
-          <h2><span class="mark mark-1">What I gave up</span></h2>
-          <ul>
-            <li><strong>Tailored wit.</strong> Rulings are pre-written, so they are reliable and cheap but never refer to the exact details of your deed.</li>
-            <li><strong>Coverage.</strong> There are 259 sources. A deed outside them gets the catch-all.</li>
-            <li><strong>Scale.</strong> Every source is asked about on every deed. At this size that is cheap, and it avoids a search step that could miss the right source. At thousands of sources it would need rethinking.</li>
-          </ul>
-          <p class="aside">
-            All the question wording lives in one file and stays general: no per-case patches.
-          </p>
         </article>
 
         <aside class="note note-bottom">
           <h2><span class="mark mark-3">Bottom line</span></h2>
           <p>
-            A small joke with one hard requirement: the citation must be real.
-            Choosing a model that can only select, not write, made that requirement hold by construction, at about a tenth of a cent per question.
+            One Jev integration covers the whole job.
+            Every citation is real, because the model can only select.
+            A deed costs about a tenth of a cent, all 259 questions go in a single request, and daily cost is capped at about a dollar.
           </p>
           <p class="explore-links">
             <a href="https://navaltora.vercel.app">Try it</a>
             <a href="https://github.com/guygir/NavalTora">Code on GitHub</a>
           </p>
         </aside>
-
-        <section class="note note-sources">
-          <h2>Sources</h2>
-          <ol>
-            <li>Project README and code: <a href="https://github.com/guygir/NavalTora">github.com/guygir/NavalTora</a> (architecture, matching steps, limits, trade-offs).</li>
-            <li>Texts: the <a href="https://github.com/Sefaria/Sefaria-Export">Sefaria export</a>. NavalTora is not affiliated with or endorsed by Sefaria.</li>
-          </ol>
-        </section>
       </div>
     </main>
     <script>
