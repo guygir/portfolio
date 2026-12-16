@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" class="explore" data-style="clean" data-hand="0" data-debug="0">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NavalTora — about the project</title>
+    <meta name="description" content="About NavalTora: a Hebrew satire app that answers any deed with a real verse, and how a selection-only model keeps every citation real." />
+    <meta name="theme-color" content="#F6F3EC" />
+    <link rel="icon" href="../logo/card/kit/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="../logo/card/kit/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../logo/card/kit/apple-touch-icon.png" />
+    <link rel="preload" href="../fonts/kalam-latin-400.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/kalam-latin-700.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      (function () {
+        function parseStyle(value) {
+          if (value === "sketch" || value === "1") return "sketch";
+          if (value === "clean" || value === "0") return "clean";
+          return "";
+        }
+        function parseHand(value) {
+          if (value === "1" || value === "hand") return "1";
+          if (value === "0" || value === "readable" || value === "sans") return "0";
+          return "";
+        }
+        var style = "clean";
+        var hand = "0";
+        var debug = "0";
+        try {
+          var params = new URLSearchParams(location.search);
+          style = parseStyle(params.get("style"));
+          if (!style) {
+            var v2 = params.get("v2");
+            if (v2 !== null) style = parseStyle(v2) || (v2 === "false" ? "clean" : "sketch");
+          }
+          if (!style) style = parseStyle(localStorage.getItem("explore-style"));
+          if (!style) style = "clean";
+          hand = parseHand(params.get("hand"));
+          if (!hand) hand = parseHand(localStorage.getItem("explore-hand"));
+          if (!hand) hand = "0";
+          var dq = params.get("debug");
+          if (dq === "1" || dq === "0") debug = dq;
+          else if (localStorage.getItem("debug-open") === "1") debug = "1";
+        } catch (err) {}
+        document.documentElement.setAttribute("data-style", style);
+        document.documentElement.setAttribute("data-hand", hand);
+        document.documentElement.setAttribute("data-debug", debug);
+      })();
+    </script>
+    <link rel="stylesheet" href="../css/styles.css?v=20261021a" />
+    <link rel="stylesheet" href="../css/explore.css?v=20261021a" />
+    <style>
+      .note-shot { margin: var(--space-16, 16px) 0 0; }
+      .note-shot img { display: block; width: 100%; height: auto; border: 2px solid var(--ink); background: #faf7f0; }
+      .note-shot figcaption { margin-top: 8px; font-size: 0.85em; opacity: 0.75; }
+      .note ol.steps { padding-left: 1.2em; }
+      .note ol.steps li { margin-bottom: 0.5em; }
+      .note ul + .aside { margin-top: 16px; }
+    </style>
+  </head>
+  <body class="explore">
+    <svg class="sr-filters" aria-hidden="true">
+      <filter id="ink-rough" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="1.6" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="ink-rough-strong" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.048" numOctaves="3" seed="7" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </svg>
+
+    <a class="skip" href="#note">Skip to note</a>
+
+    <aside id="debug-bar" class="debug-bar">
+      <button type="button" class="debug-chip" data-debug-toggle aria-expanded="false" aria-controls="debug-panel">Debug</button>
+      <div id="debug-panel" class="debug-panel" hidden>
+        <div class="debug-group" role="radiogroup" aria-label="Explore version">
+          <span class="debug-label">Version</span>
+          <button type="button" role="radio" data-style="clean" aria-checked="true">Clean</button>
+          <button type="button" role="radio" data-style="sketch" aria-checked="false">Sketch</button>
+        </div>
+        <div class="debug-group" role="radiogroup" aria-label="Body font">
+          <span class="debug-label">Body</span>
+          <button type="button" role="radio" data-hand="0" aria-checked="true">Readable</button>
+          <button type="button" role="radio" data-hand="1" aria-checked="false">Hand</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="explore-page" id="note">
+      <a class="explore-back" href="../index.html">← Back to the board</a>
+
+      <header class="explore-hero">
+        <p class="venue-sticky sketch-only">Side project</p>
+        <p class="explore-kicker">Side project · Satire web app · About a 4-minute read</p>
+        <h1>NavalTora</h1>
+        <p class="explore-sub">
+          Say what you did. Get a real verse that “permits” it.
+          <svg viewBox="0 0 320 16" aria-hidden="true">
+            <path class="draw-line" d="M4 9 C 40 4, 90 13, 150 8 S 250 4, 316 11" />
+          </svg>
+        </p>
+        <figure class="explore-sticker">
+          <img src="../images/covers/navaltora.jpg" alt="" width="160" height="160" />
+        </figure>
+      </header>
+
+      <div class="explore-grid">
+        <article class="note note-wide">
+          <p class="note-num" aria-hidden="true">1</p>
+          <h2><span class="mark mark-1">What it is</span></h2>
+          <p>
+            <a href="https://navaltora.vercel.app">NavalTora</a> (נבל ברשות התורה) is a Hebrew satire site.
+            You type something you did: broke up over WhatsApp, took pens from the office, skipped the gym.
+            It answers with a real verse, mishnah or Talmudic saying that mock-excuses it, and a mock-solemn ruling stamped “permitted”.
+          </p>
+          <p>
+            <a href="https://he.wikipedia.org/wiki/נבל_ברשות_התורה">The name</a> is an old phrase for someone who behaves badly while staying inside the letter of the law.
+            The site hands you the letter of the law on request.
+          </p>
+          <figure class="note-shot">
+            <img src="../images/hover/navaltora-play.jpg" alt="NavalTora answering “I hit snooze five times” with Proverbs 6:10 and a ruling, under a red wax seal reading “permitted”." width="1600" height="1000" loading="lazy" />
+            <figcaption>
+              “I hit snooze five times” gets Proverbs 6:10: “a little sleep, a little slumber, a little folding of the hands to rest”.
+              The ruling notes that “a little” appears three times, so one snooze cannot be enough.
+            </figcaption>
+          </figure>
+        </article>
+
+        <article class="note">
+          <p class="note-num" aria-hidden="true">2</p>
+          <h2><span class="mark mark-2">The one rule</span></h2>
+          <p>
+            The joke only works if the citation is real. A made-up verse is not satire, it is just wrong, and in this subject people notice.
+          </p>
+          <p>
+            So I set one rule before writing any code: no text is generated when you ask. Every quote and every ruling on the site was written or picked in advance.
+            The only open question at run time is which one fits your deed.
+          </p>
+        </article>
+
+        <article class="note">
+          <p class="note-num" aria-hidden="true">3</p>
+          <h2><span class="mark mark-3">What is in the box</span></h2>
+          <ul>
+            <li><strong>Content:</strong> 259 hand-picked sources. Each has the Hebrew quote, its plain meaning, a list of situations it could “excuse”, and one or two pre-written rulings.</li>
+            <li><strong>Front end:</strong> one static HTML file. No framework, no build step.</li>
+            <li><strong>Server:</strong> one small function that holds the API key and does the matching.</li>
+            <li><strong>Storage:</strong> a Redis database for the answer cache and the daily counters.</li>
+          </ul>
+        </article>
+
+        <article class="note note-flow">
+          <p class="note-num" aria-hidden="true">4</p>
+          <h2><span class="mark mark-1">How a deed finds its verse</span></h2>
+          <p>
+            Matching is done by <a href="https://typesafe.ai">TypeSafe</a>’s Jev model. It answers typed questions with probabilities and cannot write text.
+          </p>
+          <div class="flow" aria-hidden="true">
+            <div class="flow-step"><strong>1</strong><span>Fit: 259 yes/no questions</span></div>
+            <svg class="flow-arrow" viewBox="0 0 28 28"><path class="draw-line" d="M3 15 C10 12, 16 18, 22 14 M16 8 L23 14 L16 21" /></svg>
+            <div class="flow-step"><strong>2</strong><span>Compare the best six</span></div>
+            <svg class="flow-arrow" viewBox="0 0 28 28"><path class="draw-line" d="M3 15 C10 12, 16 18, 22 14 M16 8 L23 14 L16 21" /></svg>
+            <div class="flow-step"><strong>3</strong><span>Pick the ruling</span></div>
+          </div>
+          <ol class="steps">
+            <li><strong>Fit.</strong> One request asks 259 yes/no questions at once, one per source: does this deed fit these situations? Each gets a probability. Sources under 0.7 are dropped and the best six go on.</li>
+            <li><strong>Compare.</strong> Several sources usually pass with almost the same score. A second request puts the shortlist side by side and asks which one the deed is the clearest example of. That sets the order.</li>
+            <li><strong>Ruling.</strong> Some sources have a specific ruling and a generic one. One more yes/no question decides which applies.</li>
+            <li><strong>Fallback.</strong> If nothing reaches 0.7, the site shows a catch-all source, “judge every person favourably”, and labels it as the fallback. A weak match is never passed off as a real one.</li>
+          </ol>
+        </article>
+
+        <article class="note">
+          <p class="note-num" aria-hidden="true">5</p>
+          <h2><span class="mark mark-2">Why not the obvious tools</span></h2>
+          <ul>
+            <li><strong>A classifier</strong> needs labelled deed-to-verse pairs. None exist.</li>
+            <li><strong>An LLM</strong> can invent a verse, which breaks the one rule. It also costs many times more per question.</li>
+            <li><strong>A selection-only model</strong> can only choose among the options it is given, so it has nothing to invent. A deed costs about a tenth of a US cent.</li>
+          </ul>
+        </article>
+
+        <article class="note">
+          <p class="note-num" aria-hidden="true">6</p>
+          <h2><span class="mark mark-3">Keeping it honest and cheap</span></h2>
+          <ul>
+            <li><strong>Quotes are checked.</strong> A script compares every quote against the source text from the Sefaria export, letter by letter, ignoring vowel points.</li>
+            <li><strong>Shared cache.</strong> Answers are cached for all visitors for 30 days. Editing the sources or the questions retires old answers automatically.</li>
+            <li><strong>Daily limits.</strong> 10 questions per visitor, and 1,000 paid lookups across the site: about a dollar on the worst day.</li>
+            <li><strong>Fails closed.</strong> Without its database the site refuses to answer, so it never runs unprotected.</li>
+          </ul>
+        </article>
+
+        <article class="note note-wide">
+          <p class="note-num" aria-hidden="true">7</p>
+          <h2><span class="mark mark-1">What I gave up</span></h2>
+          <ul>
+            <li><strong>Tailored wit.</strong> Rulings are pre-written, so they are reliable and cheap but never refer to the exact details of your deed.</li>
+            <li><strong>Coverage.</strong> There are 259 sources. A deed outside them gets the catch-all.</li>
+            <li><strong>Scale.</strong> Every source is asked about on every deed. At this size that is cheap, and it avoids a search step that could miss the right source. At thousands of sources it would need rethinking.</li>
+          </ul>
+          <p class="aside">
+            All the question wording lives in one file and stays general: no per-case patches.
+          </p>
+        </article>
+
+        <aside class="note note-bottom">
+          <h2><span class="mark mark-3">Bottom line</span></h2>
+          <p>
+            A small joke with one hard requirement: the citation must be real.
+            Choosing a model that can only select, not write, made that requirement hold by construction, at about a tenth of a cent per question.
+          </p>
+          <p class="explore-links">
+            <a href="https://navaltora.vercel.app">Try it</a>
+            <a href="https://github.com/guygir/NavalTora">Code on GitHub</a>
+          </p>
+        </aside>
+
+        <section class="note note-sources">
+          <h2>Sources</h2>
+          <ol>
+            <li>Project README and code: <a href="https://github.com/guygir/NavalTora">github.com/guygir/NavalTora</a> (architecture, matching steps, limits, trade-offs).</li>
+            <li>Texts: the <a href="https://github.com/Sefaria/Sefaria-Export">Sefaria export</a>. NavalTora is not affiliated with or endorsed by Sefaria.</li>
+          </ol>
+        </section>
+      </div>
+    </main>
+    <script>
+      (function () {
+        var STYLE_KEY = "explore-style";
+        var HAND_KEY = "explore-hand";
+        var DEBUG_KEY = "debug-open";
+
+        function parseStyle(value) {
+          if (value === "sketch" || value === "1") return "sketch";
+          if (value === "clean" || value === "0") return "clean";
+          return "";
+        }
+
+        function parseHand(value) {
+          if (value === "1" || value === "hand") return "1";
+          if (value === "0" || value === "readable" || value === "sans") return "0";
+          return "";
+        }
+
+        function currentStyle() {
+          return parseStyle(document.documentElement.getAttribute("data-style")) || "clean";
+        }
+
+        function currentHand() {
+          return parseHand(document.documentElement.getAttribute("data-hand")) || "0";
+        }
+
+        function debugOpen() {
+          return document.documentElement.getAttribute("data-debug") === "1";
+        }
+
+        function persistUrl() {
+          var params = new URLSearchParams(location.search);
+          var style = currentStyle();
+          var hand = currentHand();
+          params.delete("v2");
+          if (style === "clean") params.delete("style");
+          else params.set("style", "sketch");
+          if (hand === "0") params.delete("hand");
+          else params.set("hand", "1");
+          if (!debugOpen()) params.delete("debug");
+          else params.set("debug", "1");
+          var search = params.toString();
+          history.replaceState(null, "", location.pathname + (search ? "?" + search : "") + location.hash);
+        }
+
+        function writeStyle(next) {
+          var style = parseStyle(next) || "clean";
+          document.documentElement.setAttribute("data-style", style);
+          try { localStorage.setItem(STYLE_KEY, style); } catch (err) {}
+          persistUrl();
+          syncControls();
+        }
+
+        function writeHand(next) {
+          var hand = parseHand(next) || "0";
+          document.documentElement.setAttribute("data-hand", hand);
+          try { localStorage.setItem(HAND_KEY, hand); } catch (err) {}
+          persistUrl();
+          syncControls();
+        }
+
+        function writeDebug(open) {
+          var next = open ? "1" : "0";
+          document.documentElement.setAttribute("data-debug", next);
+          try { localStorage.setItem(DEBUG_KEY, next); } catch (err) {}
+          persistUrl();
+          syncControls();
+        }
+
+        function syncControls() {
+          var style = currentStyle();
+          var hand = currentHand();
+          var open = debugOpen();
+          document.querySelectorAll("[data-style]").forEach(function (btn) {
+            btn.setAttribute("aria-checked", btn.getAttribute("data-style") === style ? "true" : "false");
+          });
+          document.querySelectorAll("[data-hand]").forEach(function (btn) {
+            btn.setAttribute("aria-checked", btn.getAttribute("data-hand") === hand ? "true" : "false");
+          });
+          var chip = document.querySelector("[data-debug-toggle]");
+          var panel = document.getElementById("debug-panel");
+          if (chip) chip.setAttribute("aria-expanded", open ? "true" : "false");
+          if (panel) panel.hidden = !open;
+        }
+
+        function bindDebug() {
+          var bar = document.getElementById("debug-bar");
+          if (!bar || bar.dataset.bound) return;
+          bar.dataset.bound = "1";
+          bar.addEventListener("click", function (event) {
+            if (event.target.closest("[data-debug-toggle]")) {
+              writeDebug(!debugOpen());
+              return;
+            }
+            var styleBtn = event.target.closest("[data-style]");
+            if (styleBtn) {
+              writeStyle(styleBtn.getAttribute("data-style"));
+              return;
+            }
+            var handBtn = event.target.closest("[data-hand]");
+            if (handBtn) {
+              writeHand(handBtn.getAttribute("data-hand"));
+            }
+          });
+          bar.addEventListener("keydown", function (event) {
+            if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+            var group = event.target.closest("[role='radiogroup']");
+            if (!group) return;
+            var buttons = Array.prototype.slice.call(group.querySelectorAll("[role='radio']"));
+            var index = buttons.indexOf(event.target);
+            if (index < 0) return;
+            event.preventDefault();
+            var next = event.key === "ArrowRight"
+              ? buttons[(index + 1) % buttons.length]
+              : buttons[(index - 1 + buttons.length) % buttons.length];
+            next.focus();
+            next.click();
+          });
+        }
+
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("ink-draw");
+        }
+
+        try { localStorage.setItem(STYLE_KEY, currentStyle()); } catch (err) {}
+        try { localStorage.setItem(HAND_KEY, currentHand()); } catch (err) {}
+        try { localStorage.setItem(DEBUG_KEY, debugOpen() ? "1" : "0"); } catch (err) {}
+        persistUrl();
+        bindDebug();
+        syncControls();
+      })();
+    </script>
+  </body>
+</html>

@@ -129,12 +129,12 @@
   const comb = $("comb"), detail = $("detail"), tabs = $("tabs");
   const HIDE = new Set(["istrc", "boxscore"]);
   const on = (it) => !HIDE.has(it.id) && it.status !== "archive";
-  /* "Live now" is hand-picked: current research plus the repos with recent pushes. */
-  const LIVE = ["llmd", "iagt", "klafi", "gamerev"];
+  /* "In focus" is hand-picked: what has top priority right now, not everything that is live. */
+  const LIVE = ["llmd", "iagt", "navaltora", "klafi", "gamerev"];
   const CATS = [
-    { key: "live", label: "Live now", groups: [
+    { key: "live", label: "In focus", groups: [
       { label: "Research", list: () => LIVE.map(byId).filter((it) => it && it.section === "work") },
-      { label: "Games", list: () => LIVE.map(byId).filter((it) => it && it.section !== "work") },
+      { label: "Side projects", list: () => LIVE.map(byId).filter((it) => it && it.section !== "work") },
     ] },
     { key: "work", label: "Research", groups: [
       { label: "IBM Research", list: () => ITEMS.filter((it) => on(it) && it.section === "work" && it.id !== "iagt") },
