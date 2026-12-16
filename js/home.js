@@ -8,6 +8,27 @@
   const FEATURED = ["zipnn", "llmd", "klafi", "holdemle", "skystore", "conveyor", "listdraft"].map(byId).filter(Boolean);
   const TAGS = { work: "Research", games: "Game", projects: "Tool" };
 
+  /* When a box changes height, slide the content below it instead of letting it jump. */
+  function slider(box) {
+    let depth = 0, end = null;
+    return (fn) => {
+      if (depth || !box || matchMedia("(prefers-reduced-motion: reduce)").matches) return fn();
+      const from = box.getBoundingClientRect().height;
+      depth++;
+      try { fn(); } finally { depth--; }
+      clearTimeout(end);
+      box.style.transition = "none";
+      box.style.height = "";
+      const to = box.getBoundingClientRect().height;
+      if (Math.abs(to - from) < 1) return;
+      box.style.height = from + "px";
+      void box.offsetHeight;
+      box.style.transition = "height 320ms cubic-bezier(0.2, 0.7, 0.2, 1)";
+      box.style.height = to + "px";
+      end = setTimeout(() => { box.style.transition = ""; box.style.height = ""; }, 360);
+    };
+  }
+
   /* ----- Timeline: work on the middle line, studies above, games below ----- */
   const tl = $("tl"), tlCard = $("tl-card");
   const find = (re) => ENTRIES.find((e) => re.test(e.title)) || { year: "", title: "", detail: "" };
@@ -23,6 +44,7 @@
   $("p-branch").setAttribute("d", up(FORK, GY) + " L" + NOW + "," + GY);
 
   const nodes = [];
+  const tlSlide = slider(tlCard);
   function addNode(cls, x, y, year, label, sub, card, delay) {
     const b = document.createElement("button");
     b.type = "button";
@@ -33,11 +55,11 @@
     b.setAttribute("aria-pressed", "false");
     b.setAttribute("aria-label", card.title + ", " + card.yr);
     b.innerHTML = "<i></i><span>" + (year ? "<small>" + esc(year) + "</small>" : "") + "<b>" + esc(label) + "</b>" + (sub ? "<em>" + esc(sub) + "</em>" : "") + "</span>";
-    const show = () => {
+    const show = () => tlSlide(() => {
       nodes.forEach((n) => n.setAttribute("aria-pressed", String(n === b)));
       tlCard.innerHTML = '<div class="yr">' + esc(card.yr) + "</div><h3>" + esc(card.title) + "</h3><p>" + esc(card.text) + "</p>" + (card.more || "");
       tlCard.classList.remove("swap"); void tlCard.offsetWidth; tlCard.classList.add("swap");
-    };
+    });
     b.addEventListener("click", show);
     b.addEventListener("mouseenter", show);
     b.addEventListener("focus", show);
@@ -56,7 +78,7 @@
   const ibmSum = '<ul class="tl-sum">' +
     "<li><b>2 papers</b><span>" + pickLink("zipnn", "ZipNN") + " (IEEE CLOUD 2025) · " + pickLink("skystore", "SkyStore") + " (VLDB 2025)</span></li>" +
     '<li><b>1 patent</b><span><a href="#publications">Efficient Exponent Compression for Large AI Models</a></span></li>' +
-    "<li><b>Now</b><span>" + pickLink("llmd", "llm-d") + ": distributed LLM inference on Kubernetes</span></li></ul>";
+    "<li><b>Now</b><span>" + pickLink("llmd", "llm-d") + ": distributed LLM inference on Kubernetes. " + esc((byId("llmd") || {}).more || "") + "</span></li></ul>";
   const thesisAward = thesis.award ? '<p class="award"><b>' + esc(thesis.award) + "</b>" + esc(thesis.note || "") + "</p>" : "";
   const itch = ITEMS.filter((it) => /itch\.io\//.test(it.href || "")).length;
   let e;
@@ -84,7 +106,7 @@
     const it = byId(id);
     if (!it) return;
     addNode("is-branch" + (flip ? " flip" : ""), x, GY, yr, it.title, what,
-      { yr: when, title: it.title, text: it.blurb,
+      { yr: when, title: it.title, text: it.blurb + (it.more ? " " + it.more : ""),
         more: line((it.href ? ext(it.href, "Open it ↗") + " &nbsp; " : "") + '<a href="#work" data-pick="' + id + '">See it below ↓</a>') }, delay);
   };
   addNode("is-branch", YR[2025], GY, "2025", "Riftbound", "Card collection",
@@ -128,25 +150,7 @@
   const itemsOf = (c) => c.groups.reduce((all, g) => all.concat(g.list()), []);
   const catOf = (it) => CATS.find((c) => itemsOf(c).includes(it));
   let cat = null;
-  /* When the panel or the honeycomb changes height, slide the content below instead of letting it jump. */
-  const workBox = document.querySelector(".work");
-  let depth = 0, slideEnd = null;
-  function slide(fn) {
-    if (depth || !workBox || matchMedia("(prefers-reduced-motion: reduce)").matches) return fn();
-    const from = workBox.getBoundingClientRect().height;
-    depth++;
-    try { fn(); } finally { depth--; }
-    clearTimeout(slideEnd);
-    workBox.style.transition = "none";
-    workBox.style.height = "";
-    const to = workBox.getBoundingClientRect().height;
-    if (Math.abs(to - from) < 1) return;
-    workBox.style.height = from + "px";
-    void workBox.offsetHeight;
-    workBox.style.transition = "height 320ms cubic-bezier(0.2, 0.7, 0.2, 1)";
-    workBox.style.height = to + "px";
-    slideEnd = setTimeout(() => { workBox.style.transition = ""; workBox.style.height = ""; }, 360);
-  }
+  const slide = slider(document.querySelector(".work"));
   function showCat(key, keep) { slide(() => showCatNow(key, keep)); }
   function pick(id, quiet) { slide(() => pickNow(id, quiet)); }
   function showCatNow(key, keep) {
