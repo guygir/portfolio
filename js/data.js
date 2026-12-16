@@ -29,8 +29,8 @@ window.ITEMS = [
     more: "Built with Reimagine Israel to encourage voting and political literacy.",
     detail: "Independent game · Active",
     href: "https://klafi.vercel.app",
-    cover: "images/hover/klafi-play.jpg",
-    hover: "images/hover/klafi-play.jpg",
+    cover: "images/hover/klafi-pull.jpg",
+    hover: "images/hover/klafi-pull.jpg",
   },
   {
     id: "llmd",
@@ -248,8 +248,8 @@ window.ITEMS = [
     blurb: "A personal catalog for ranking and reviewing games.",
     detail: "Personal tool · Active",
     href: "https://game-rev.vercel.app",
-    cover: "images/covers/gamerev.jpg",
-    hover: "images/hover/gamerev.jpg",
+    cover: "images/hover/gamerev-top.jpg",
+    hover: "images/hover/gamerev-top.jpg",
   },
   {
     id: "trending",
