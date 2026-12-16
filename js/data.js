@@ -29,8 +29,8 @@ window.ITEMS = [
     more: "Built with Reimagine Israel to encourage voting and political literacy.",
     detail: "Independent game · Active",
     href: "https://klafi.vercel.app",
-    cover: "images/hover/klafi-pull.jpg",
-    hover: "images/hover/klafi-pull.jpg",
+    cover: "images/hover/klafi-card.jpg",
+    hover: "images/hover/klafi-card.jpg",
   },
   {
     id: "llmd",
