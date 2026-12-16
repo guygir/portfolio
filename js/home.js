@@ -352,7 +352,7 @@
   $("photo").addEventListener("click", startPuzzle);
 
   /* Photos cycle when more than one file exists. First in the list is the default. */
-  const PHOTOS = ["images/profile/guy-portrait.jpg"];
+  const PHOTOS = ["images/profile/guy-portrait.jpg?v=3"];
   const nextBtn = $("photo-next");
   Promise.all(PHOTOS.map((src) => new Promise((ok) => { const im = new Image(); im.onload = () => ok(src); im.onerror = () => ok(null); im.src = src; })))
     .then((found) => {
@@ -374,23 +374,6 @@
       nextBtn.addEventListener("click", () => { show(at + 1); auto(); });
       auto();
     });
-
-  /* ----- Background toggle: dotted grid (default) or ruled notebook paper ----- */
-  const bgBtn = $("bg-toggle");
-  if (bgBtn) {
-    const root = document.documentElement;
-    const paint = () => {
-      const nb = root.dataset.bg === "notebook";
-      bgBtn.setAttribute("aria-pressed", String(nb));
-      bgBtn.querySelector("span").textContent = nb ? "Dotted paper" : "Notebook paper";
-    };
-    bgBtn.addEventListener("click", () => {
-      if (root.dataset.bg === "notebook") delete root.dataset.bg; else root.dataset.bg = "notebook";
-      try { localStorage.setItem("bg", root.dataset.bg || "dots"); } catch (e) {}
-      paint();
-    });
-    paint();
-  }
 
   /* ----- Section dots, reveal, keys ----- */
   const secs = Array.from(document.querySelectorAll("[data-nav]"));
