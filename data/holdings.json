@@ -1,12 +1,25 @@
 {
  "portfolio": {
   "name": "Main",
-  "cards": 7,
+  "cards": 37,
   "sealed": 0,
   "graded": 0,
-  "value": 521.95
+  "value": 2606.82
  },
  "top": [
+  {
+   "id": 684504,
+   "name": "Ivern - Green Father (Signature)",
+   "category": 89,
+   "group": 24560,
+   "set": "Unleashed",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 407.69
+  },
   {
    "id": 653093,
    "name": "Kai'Sa - Daughter of the Void (Overnumbered)",
@@ -18,7 +31,85 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 177.89
+   "collectr_price": 184.73
+  },
+  {
+   "id": 684632,
+   "name": "Lonely Poro (Overnumbered)",
+   "category": 89,
+   "group": 24560,
+   "set": "Unleashed",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 178.96
+  },
+  {
+   "id": 684633,
+   "name": "Plundering Poro (Overnumbered)",
+   "category": 89,
+   "group": 24560,
+   "set": "Unleashed",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 153.0
+  },
+  {
+   "id": 706059,
+   "name": "Zed - Master of Shadows (Overnumbered)",
+   "category": 89,
+   "group": 24698,
+   "set": "Vendetta",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 122.16
+  },
+  {
+   "id": 666781,
+   "name": "Azir - Emperor of the Sands (Overnumbered)",
+   "category": 89,
+   "group": 24519,
+   "set": "Spiritforged",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 99.72
+  },
+  {
+   "id": 706014,
+   "name": "Nasus - Curator of the Sands (Overnumbered)",
+   "category": 89,
+   "group": 24698,
+   "set": "Vendetta",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 96.98
+  },
+  {
+   "id": 684635,
+   "name": "Veteran Poro (Overnumbered)",
+   "category": 89,
+   "group": 24560,
+   "set": "Unleashed",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 82.53
   },
   {
    "id": 653115,
@@ -31,7 +122,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 80.23
+   "collectr_price": 78.32
   },
   {
    "id": 653111,
@@ -44,7 +135,46 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 76.99
+   "collectr_price": 76.02
+  },
+  {
+   "id": 685604,
+   "name": "Pyke - Bloodharbor Ripper (Overnumbered)",
+   "category": 89,
+   "group": 24560,
+   "set": "Unleashed",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 68.84
+  },
+  {
+   "id": 684501,
+   "name": "Lillia - Bashful Bloom (Overnumbered)",
+   "category": 89,
+   "group": 24560,
+   "set": "Unleashed",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 61.72
+  },
+  {
+   "id": 685521,
+   "name": "Vi - Piltover Enforcer (Overnumbered)",
+   "category": 89,
+   "group": 24560,
+   "set": "Unleashed",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 60.34
   },
   {
    "id": 653107,
@@ -57,7 +187,20 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 62.05
+   "collectr_price": 60.1
+  },
+  {
+   "id": 706024,
+   "name": "Shen - Eye of Twilight (Overnumbered)",
+   "category": 89,
+   "group": 24698,
+   "set": "Vendetta",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 57.88
   },
   {
    "id": 653095,
@@ -70,7 +213,111 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 58.04
+   "collectr_price": 57.64
+  },
+  {
+   "id": 707678,
+   "name": "Riven, Shattered (Overnumbered)",
+   "category": 89,
+   "group": 24698,
+   "set": "Vendetta",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 53.54
+  },
+  {
+   "id": 666468,
+   "name": "Yone - Blademaster (Overnumbered)",
+   "category": 89,
+   "group": 24519,
+   "set": "Spiritforged",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 48.04
+  },
+  {
+   "id": 668214,
+   "name": "Bard - Mercurial (Overnumbered)",
+   "category": 89,
+   "group": 24519,
+   "set": "Spiritforged",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 44.03
+  },
+  {
+   "id": 721346,
+   "name": "K'Sante, Courageous (Showcase)",
+   "category": 89,
+   "group": 24819,
+   "set": "Radiance",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 43.34
+  },
+  {
+   "id": 664942,
+   "name": "Seal of Focus (Overnumbered)",
+   "category": 89,
+   "group": 24519,
+   "set": "Spiritforged",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 42.18
+  },
+  {
+   "id": 666782,
+   "name": "Jax - Grandmaster At Arms (Overnumbered)",
+   "category": 89,
+   "group": 24519,
+   "set": "Spiritforged",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 40.64
+  },
+  {
+   "id": 668209,
+   "name": "Karma - Channeler (Overnumbered)",
+   "category": 89,
+   "group": 24519,
+   "set": "Spiritforged",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 38.51
+  },
+  {
+   "id": 721354,
+   "name": "Yone, Blademaster (Heartsteel Overnumbered)",
+   "category": 89,
+   "group": 24819,
+   "set": "Radiance",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 38.25
   },
   {
    "id": 653105,
@@ -83,20 +330,72 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 40.4
+   "collectr_price": 38.23
   },
   {
-   "id": 653099,
-   "name": "Darius - Hand of Noxus (Overnumbered)",
+   "id": 707675,
+   "name": "Renekton, Brute (Overnumbered)",
    "category": 89,
-   "group": 24344,
-   "set": "Origins",
+   "group": 24698,
+   "set": "Vendetta",
    "game": "Riftbound",
    "finish": "Foil",
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 26.35
+   "collectr_price": 38.2
+  },
+  {
+   "id": 707662,
+   "name": "Nasus, Guardian of Knowledge (Overnumbered)",
+   "category": 89,
+   "group": 24698,
+   "set": "Vendetta",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 37.97
+  },
+  {
+   "id": 706123,
+   "name": "Zed, From the Shadows (Overnumbered)",
+   "category": 89,
+   "group": 24698,
+   "set": "Vendetta",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 37.76
+  },
+  {
+   "id": 666467,
+   "name": "Lucian - Purifier (Overnumbered)",
+   "category": 89,
+   "group": 24519,
+   "set": "Spiritforged",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 37.5
+  },
+  {
+   "id": 666785,
+   "name": "Seal of Unity (Overnumbered)",
+   "category": 89,
+   "group": 24519,
+   "set": "Spiritforged",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 37.48
   }
  ]
 }
