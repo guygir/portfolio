@@ -245,7 +245,7 @@ background: rgba(255, 255, 255, 0.6); box-shadow: 0 1px 1px rgba(27, 29, 34, 0.1
 }
 
 /* ---------- Work ---------- */
-.work { display: grid; grid-template-columns: 1fr 340px; gap: 48px; align-items: center; }
+.work { display: grid; grid-template-columns: 1fr 340px; gap: 48px; align-items: start; }
 .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: -12px 0 40px; }
 .tabs button {
   padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper);
@@ -414,8 +414,8 @@ background: rgba(255, 255, 255, 0.6); box-shadow: 0 1px 1px rgba(27, 29, 34, 0.1
 .id-foot { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 34px; }
 .id-foot .id-links { margin: 0; }
 
-.id-links a { display: inline-flex; align-items: center; gap: 7px; }
-.id-links svg { width: 14px; height: 14px; flex: none; fill: currentColor; opacity: 0.8; }
+.id-links a, .contact ul a { display: inline-flex; align-items: center; gap: 7px; }
+.id-links svg, .contact ul svg { width: 14px; height: 14px; flex: none; fill: currentColor; opacity: 0.8; }
 .tl-sum { list-style: none; margin: 12px auto 0; padding: 0; display: inline-grid; gap: 4px; text-align: left; font-size: 14px; color: var(--mute); }
 .tl-sum li { display: flex; gap: 12px; align-items: baseline; }
 .tl-sum b { flex: none; width: 70px; font: 600 11px/1.6 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); text-align: right; }
