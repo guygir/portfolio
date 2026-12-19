@@ -1,0 +1,148 @@
+/* Game shelf (games.html). Loaded after home.css and cards.css, which supply tokens and the page header. */
+
+.shelf-main { max-width: 960px; }
+
+/* ---------- The map ---------- */
+.map-wrap { margin-bottom: 44px; }
+.map-wrap.pan {
+  margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding: 0 0 60px; overflow: hidden;
+  cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+}
+.map-wrap.pan.dragging { cursor: grabbing; }
+.map-wrap.pan .map { margin: 0; }
+.map.gliding { transition: transform 520ms var(--ease); }
+.map { position: relative; height: 440px; margin: 0 8px; }
+.map .fork.ahead i { border-style: dashed; }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.map path {
+  fill: none; stroke: #C5CAD3; stroke-width: 1.5; stroke-dasharray: 2 5; stroke-linecap: round;
+  vector-effect: non-scaling-stroke; transition: stroke 260ms;
+}
+.map path.on { stroke: var(--stamp); stroke-width: 2; stroke-dasharray: none; }
+
+.map .way {
+  position: absolute; transform: translate(-50%, -50%); padding: 1px 6px; border-radius: 999px;
+  background: var(--ground); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--subtle);
+  pointer-events: none; transition: color 260ms;
+}
+.map .way.on { color: var(--stamp); font-weight: 600; }
+
+.map button {
+  position: absolute; transform: translate(-50%, -50%); width: 36px; height: 36px; padding: 0;
+  border: 0; background: none; display: grid; place-items: center; color: var(--ink);
+}
+.map button i { display: block; transition: transform 300ms var(--ease), background 260ms, border-color 260ms; }
+.map button:hover i { transform: scale(1.25); }
+
+.map .fork i { width: 13px; height: 13px; border-radius: 50%; background: var(--ground); border: 2px solid #A9AFBA; }
+.map .fork.on i { background: var(--stamp); border-color: var(--stamp); }
+.map .fork.here i { box-shadow: 0 0 0 5px rgba(214, 64, 43, 0.16); }
+
+.map .star i {
+  width: 20px; height: 20px; background: #B4BAC4;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+}
+.map .star.on i { background: var(--stamp); transform: scale(1.5) rotate(45deg); }
+
+.map .name { position: absolute; white-space: nowrap; pointer-events: none; }
+.map .fork .name { left: 30px; top: 50%; transform: translateY(-50%); font-size: 12px; color: var(--subtle); }
+.map .fork.on .name { color: var(--ink); }
+.map .star .name { top: 34px; left: 50%; transform: translateX(-50%); display: grid; gap: 2px; text-align: center; }
+.map .star .name b { font: 500 14px/1.2 var(--serif); color: var(--mute); }
+.map .star.on .name b { color: var(--ink); }
+.map:not(.sideways) .star.low .name { top: 74px; }
+.map:not(.sideways) .star.low::after { content: ""; position: absolute; left: 50%; top: 34px; height: 34px; border-left: 1px dotted #C5CAD3; }
+.map .star .name small { font-size: 11px; color: var(--subtle); }
+
+.map .star .name em { display: none; font-style: normal; }
+.map.sideways { margin: 0; }
+.map.sideways .star .name { display: flex; align-items: baseline; gap: 7px; }
+.map.sideways .star .name em { display: inline; }
+.map.sideways .star .name b { text-transform: lowercase; }
+.map.sideways .star .name b em { text-transform: none; }
+.map.sideways .star .way, .map.sideways .way { font-size: 9px; padding: 0 4px; }
+.map.sideways .fork .name { display: none; }
+.map.sideways .star .name { top: 50%; left: 34px; transform: translateY(-50%); text-align: left; }
+
+/* ---------- The question above the map, the picks under it ---------- */
+.panel { margin-bottom: 20px; padding-bottom: 24px; border-bottom: 1px dashed #C5CAD3; text-align: center; min-height: 170px; display: flex; flex-direction: column; justify-content: center; }
+.panel.swap > *, .picks.swap > * { animation: rise 380ms var(--ease) both; }
+.panel .below { margin: 10px 0 0; font-size: 14px; color: var(--mute); }
+.picks:not(:empty) { margin-bottom: 20px; padding-bottom: 26px; border-bottom: 1px dashed #C5CAD3; }
+.picks .shelf { margin-top: 0; }
+.picks.sliding { overflow: hidden; transition: height 480ms var(--ease); }
+.panel h2 { margin: 0; font: 500 clamp(24px, 4vw, 32px)/1.15 var(--serif); letter-spacing: -0.02em; }
+.panel .crumbs { margin: 0 0 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 6px; font-size: 12px; color: var(--subtle); }
+.panel .crumbs span + span::before { content: "→ "; }
+
+.panel .pick { margin: 18px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.panel .pick button { white-space: nowrap; }
+.panel .pick button {
+  min-width: 108px; padding: 11px 22px; border-radius: 999px; border: 1.5px solid var(--ink);
+  font-size: 15px; font-weight: 600; transition: transform 200ms var(--ease), background 200ms, color 200ms;
+}
+.panel .pick .yes { background: var(--ink); color: #fff; }
+.panel .pick .no { background: var(--paper); color: var(--ink); }
+.panel .pick button:hover { transform: translateY(-2px); }
+
+.panel .more { margin: 16px 0 0; display: flex; justify-content: center; gap: 20px; }
+.panel .more button {
+  padding: 0; border: 0; background: none; font-size: 13px; color: var(--mute);
+  text-decoration: underline; text-decoration-color: rgba(27, 29, 34, 0.3); text-underline-offset: 3px;
+}
+.panel .more button:hover { color: var(--ink); }
+
+.shelf { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; }
+.game {
+  flex: 1 1 340px; max-width: 460px; min-width: 0; text-align: left; display: flex; gap: 16px; align-items: flex-start;
+  padding: 18px 18px 16px; border-radius: 14px; background: var(--paper); border: 1.5px solid var(--line);
+}
+.game h3 { margin: 0; font: 500 23px/1.15 var(--serif); letter-spacing: -0.015em; }
+.game .meta { margin: 6px 0 0; font-size: 12px; color: var(--subtle); font-variant-numeric: tabular-nums; }
+.game .about { margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: var(--mute); }
+/* Box covers are taped on, like the photo on the home page. */
+.game .box { position: relative; flex: 0 0 92px; margin-top: 6px; rotate: -2.5deg; transition: rotate 360ms var(--ease); }
+.game:nth-child(even) .box { rotate: 2deg; }
+.game:hover .box { rotate: 0deg; }
+.game .box img { display: block; width: 92px; height: auto; border-radius: 3px; box-shadow: 0 1px 2px rgba(27, 29, 34, 0.14), 0 10px 18px -8px rgba(27, 29, 34, 0.4); }
+.game .box::before {
+  content: ""; position: absolute; z-index: 1; top: -8px; left: 50%; width: 44px; height: 16px; margin-left: -22px;
+  background: rgba(255, 232, 115, 0.8); box-shadow: 0 1px 1px rgba(27, 29, 34, 0.08); rotate: -3deg;
+}
+
+/* ---------- Highlighter, as on the home page ---------- */
+.game h3 .hl { margin-left: -4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.hl { padding: 0 4px; background: linear-gradient(transparent 55%, var(--hi) 55% 92%, transparent 92%); }
+.panel .crumbs b { font-weight: 600; color: var(--mute); padding: 0 3px; }
+.panel .crumbs b { background: linear-gradient(transparent 45%, var(--hi) 45%); color: var(--ink); }
+.panel .crumbs b.no { --hi: #BFE3FF; }
+.hl.no { --hi: #BFE3FF; }
+.map .star.on .name b { background: linear-gradient(transparent 50%, var(--hi) 50%); padding: 0 4px; }
+
+/* ---------- Sticky notes ---------- */
+.map-area { position: relative; }
+.map-note { min-height: 0; padding: 24px 18px 18px; text-align: left; }
+.map-note p { font-size: 15px; }
+.map-note { --n: #CFE6FF; --r: 2deg; position: absolute; z-index: 1; top: -84px; right: 4px; width: 190px; }
+@media (min-width: 701px) and (max-width: 1040px) { .map-note { position: relative; top: 0; right: 0; margin: 0 0 10px auto; } }
+.phone-only { display: none; }
+.game .text { min-width: 0; flex: 1; }
+.game .links { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
+.game .links a { color: var(--ink); font-weight: 600; text-decoration: underline; text-decoration-color: rgba(27, 29, 34, 0.3); text-underline-offset: 3px; }
+.game .links a:hover { text-decoration-color: var(--ink); }
+
+@media (max-width: 700px) {
+  .map-note { position: relative; top: 0; right: 0; width: auto; max-width: 250px; margin: 6px auto 22px; }
+  .wide-only { display: none; }
+  .phone-only { display: inline; }
+  .panel { min-height: 0; }
+  .panel .pick.many { display: grid; grid-template-columns: 1fr 1fr; max-width: 300px; margin-inline: auto; }
+  .panel .pick.many button { min-width: 0; }
+  .game { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel.swap > *, .picks.swap > * { animation: none; }
+  .map button i, .map path, .game .box { transition: none; }
+}

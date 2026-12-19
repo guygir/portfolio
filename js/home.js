@@ -87,7 +87,7 @@
   e = find(/Teaching Assistant/); addNode("is-main", YR[2021], MY, e.year, "Teaching & Research Assistant", "Tel Aviv University", entryCard(e), 360);
   e = find(/Club Tech/); addNode("is-main flip", YR[2023], MY, e.year, "Unity Developer", "Club Tech", entryCard(e), 470);
   const showDefault = addNode("is-main flip is-now", YR[2024], MY, ibm.year + " · current", "AI Platforms Research Engineer", "IBM Research",
-    { yr: "Current · " + ibm.year, title: ibm.title, text: ibm.detail, more: ibmSum + award }, 580);
+    { yr: ibm.year + " · current", title: ibm.title, text: ibm.detail, more: ibmSum + award }, 580);
   /* Studies */
   e = find(/B\.Sc/); addNode("is-thesis", YR[2019], TY, e.year, "B.Sc. CS & Math", "Tel Aviv University", entryCard(e), 700);
   e = find(/Reichman/); addNode("is-thesis", YR[2023], TY, e.year, "M.Sc. CS", "Reichman University", entryCard(e), 810);
@@ -97,7 +97,7 @@
     { yr: thesis.year, title: thesis.talk || "Talk", text: "A talk about my thesis, at Israel AGT Day, January 2026.", more: slidesHTML ? line(slidesHTML) : "" }, 1030);
   /* Games */
   if (galaxy) {
-    addNode("is-branch", YR[2019], GY, "2019–", itch + " games", "itch.io",
+    addNode("is-branch", YR[2019], GY, "2019", "First game", "itch.io",
       { yr: "Since March 2019", title: itch + " games on itch.io",
         text: "Self-taught in Unity and C#. " + galaxy.title + " was the first, in March 2019; " + (itch - 1) + " more followed.",
         more: line(ext("https://guygir.itch.io", "All games on itch.io ↗") + ' &nbsp; <a href="#work" data-pick="galaxy">See them below ↓</a>') }, 700);
@@ -109,11 +109,15 @@
       { yr: when, title: it.title, text: it.blurb + (it.more ? " " + it.more : ""),
         more: line((it.href ? ext(it.href, "Open it ↗") + " &nbsp; " : "") + '<a href="#work" data-pick="' + id + '">See it below ↓</a>') }, delay);
   };
-  addNode("is-branch", YR[2025], GY, "2025", "Riftbound", "Card collection",
+  addNode("is-branch", YR[2025] + 1.5, GY, "2025", "Riftbound", "Card collection",
     { yr: "October 2025", title: "Riftbound collection", text: "Collecting since set 1, Origins.",
       more: line('<a href="cards.html">Open the binder →</a>') }, 1000);
-  gameNode("gamerev", YR[2026], "2026", "April 2026", "Review site", false, 1080);
-  gameNode("klafi", YR[2026] + 6, "2026", "September 2026", "Politics card game", true, 1160);
+  gameNode("gamerev", YR[2024], "2024", "2024", "Game reviews", false, 1080);
+  { const it = byId("conveyor");
+    if (it) addNode("is-branch flip", YR[2026] + 1, GY, "2026", it.title, "First board game",
+      { yr: "2026", title: it.title, text: "The first board game I designed. " + it.blurb + " Honourable mention (ציון לשבח) at אתגר בקופסא 2026.",
+        more: line((it.href ? ext(it.href, "Play it online ↗") + " &nbsp; " : "") + (it.award ? ext(it.award.href, "The competition ↗") + " &nbsp; " : "") + '<a href="#work" data-pick="conveyor">See it below ↓</a> &nbsp; <a href="games.html">My shelfie →</a>') }, 1120); }
+  gameNode("klafi", YR[2026] + 7, "2026", "September 2026", "Card game", false, 1160);
   showDefault();
   tlCard.addEventListener("click", (ev) => {
     const a = ev.target.closest("[data-pick]");
@@ -438,7 +442,6 @@
     const next = Math.min(secs.length - 1, Math.max(0, spy() + (k === "j" ? 1 : -1)));
     secs[next].scrollIntoView({ block: "start" });
   });
-  $("print-btn").addEventListener("click", () => window.print());
 
   /* ----- Print CV ----- */
   const row = (a, b, c) => '<div class="row"><span>' + esc(a) + "</span><p><b>" + esc(b) + "</b>" + (c ? " — " + esc(c) : "") + "</p></div>";
@@ -449,6 +452,6 @@
     '<p class="sub">Research engineer on AI platforms at IBM. M.Sc. student at Reichman University.</p>' +
     '<p class="reach">guygir@gmail.com · github.com/guygir · guygir.itch.io</p>' +
     "<h2>Experience &amp; education</h2>" + ENTRIES.map((e) => row(e.year, e.title, [e.detail, e.award, e.note].filter(Boolean).join(" "))).join("") +
-    "<h2>Publications &amp; patent</h2>" + pubs.join("") +
+    "<h2>Publications, patent &amp; awards</h2>" + pubs.join("") +
     "<h2>Selected projects</h2>" + FEATURED.map((it) => row(TAGS[it.section] || it.tag, it.title, it.blurb + (it.href ? " " + it.href.replace(/^https?:\/\//, "") : ""))).join("");
 })();

@@ -398,7 +398,8 @@ background: rgba(255, 255, 255, 0.6); box-shadow: 0 1px 1px rgba(27, 29, 34, 0.1
   transition: transform 260ms var(--ease), box-shadow 260ms;
 }
 .cv-sticker::before { content: ""; position: absolute; left: 50%; top: -9px; width: 46px; height: 18px; margin-left: -23px; background: rgba(255,232,115,0.85); transform: rotate(3deg); }
-.cv-sticker b { font: 500 30px/1 var(--serif); letter-spacing: -0.02em; }
+.cv-sticker b { font: 500 30px/1 var(--serif); letter-spacing: -0.02em; display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
+.cv-sticker b svg { width: 18px; height: 18px; flex: none; fill: currentColor; opacity: 0.8; }
 .cv-sticker span { font-size: 12px; color: var(--mute); }
 .cv-sticker:hover, .cv-sticker:focus-visible { transform: rotate(0deg) translateY(-3px); box-shadow: 0 1px 1px rgba(27,29,34,0.08), 0 16px 28px -10px rgba(27,29,34,0.34); }
 .cv-sticker:hover span { color: var(--stamp); }
@@ -413,6 +414,13 @@ background: rgba(255, 255, 255, 0.6); box-shadow: 0 1px 1px rgba(27, 29, 34, 0.1
 
 .id-foot { margin-top: 26px; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 34px; }
 .id-foot .id-links { margin: 0; }
+.id-groups { display: grid; gap: 12px; flex: none; }
+@media (min-width: 701px) { .id-groups .id-links { flex-wrap: nowrap; white-space: nowrap; } }
+/* Same two markers as the sentence above: yellow for work, blue for games. */
+.id-groups .id-links { gap: 8px 16px; color: var(--ink); }
+.id-groups .id-links a { padding: 0 4px; text-decoration: none; background: linear-gradient(transparent 55%, var(--hi) 55% 94%, transparent 94%); }
+.id-groups .id-links.for-play a { --hi: #BFE3FF; }
+.id-groups .id-links a:hover { background: var(--hi); }
 
 .id-links a, .contact ul a { display: inline-flex; align-items: center; gap: 7px; }
 .id-links svg, .contact ul svg { width: 14px; height: 14px; flex: none; fill: currentColor; opacity: 0.8; }

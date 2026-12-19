@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The game shelf · Guy Girmonsky</title>
+    <meta name="description" content="Board games Guy Girmonsky has played and likes. Answer yes or no along a star map to get a recommendation." />
+    <meta name="theme-color" content="#FCFBF8" />
+    <link rel="icon" href="logo/card/kit/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="logo/card/kit/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="logo/card/kit/apple-touch-icon.png" />
+    <link rel="preload" href="fonts/fraunces-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="css/home.css?v=20261219a" />
+    <link rel="stylesheet" href="css/cards.css?v=20261219a" />
+    <link rel="stylesheet" href="css/games.css?v=20261219z" />
+  </head>
+  <body class="binder-page">
+    <a class="skip" href="#panel">Skip to the questions</a>
+
+    <header class="binder-head">
+      <a class="back" href="index.html#notes"><span aria-hidden="true">←</span> Guy Girmonsky</a>
+      <p class="kicker">Shelfie</p>
+      <h1>The game shelf</h1>
+      <p class="lede">Board games I've played and like. For a recommendation, follow the map: say how many you are, then answer <span class="hl">yes</span> or <span class="hl no">no</span> at each fork and you'll land on what to bring.</p>
+    </header>
+
+    <main class="binder shelf-main">
+      <section class="panel" id="panel" aria-live="polite"></section>
+      <section class="picks" id="picks" aria-live="polite"></section>
+      <div class="map-area">
+        <aside class="note map-note">
+          <h3>Shortcut</h3>
+          <p><span class="wide-only">Click any dot on the map to jump straight there.</span><span class="phone-only">Drag the map sideways. Tap any dot to jump there.</span></p>
+        </aside>
+        <div class="map-wrap" id="mapwrap"><div class="map" id="map"></div></div>
+      </div>
+      <noscript><p class="showing">The map needs JavaScript.</p></noscript>
+    </main>
+
+    <footer class="binder-foot">
+      <p><a href="index.html">Back to the home page</a></p>
+    </footer>
+
+    <script src="js/games.js?v=20261219z"></script>
+    <script src="js/games-view.js?v=20261219z"></script>
+  </body>
+</html>
