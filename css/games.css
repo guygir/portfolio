@@ -78,14 +78,21 @@
 .panel .crumbs span + span::before { content: "→ "; }
 
 .panel .pick { margin: 18px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-.panel .pick button { white-space: nowrap; }
+/* The answers are small sticky notes: yes yellow, no blue, the how-many ones plain paper. */
+.panel .pick { gap: 18px; padding-top: 8px; }
 .panel .pick button {
-  min-width: 108px; padding: 11px 22px; border-radius: 999px; border: 1.5px solid var(--ink);
-  font-size: 15px; font-weight: 600; transition: transform 200ms var(--ease), background 200ms, color 200ms;
+  --n: #fff; --r: -2deg; position: relative; min-width: 92px; padding: 18px 20px 14px; border: 0; border-radius: 1px;
+  background: linear-gradient(175deg, rgba(255,255,255,0.35), transparent 55%), var(--n); color: var(--ink);
+  font: 500 19px/1 var(--serif); letter-spacing: -0.01em; transform: rotate(var(--r));
+  box-shadow: 0 1px 1px rgba(27,29,34,0.08), 0 8px 16px -8px rgba(27,29,34,0.3);
+  transition: transform 220ms var(--ease), box-shadow 220ms;
 }
-.panel .pick .yes { background: var(--ink); color: #fff; }
-.panel .pick .no { background: var(--paper); color: var(--ink); }
-.panel .pick button:hover { transform: translateY(-2px); }
+.panel .pick button::before { content: ""; position: absolute; left: 50%; top: -7px; width: 34px; height: 13px; margin-left: -17px; background: rgba(255,255,255,0.7); box-shadow: 0 0 0 1px rgba(27,29,34,0.04); transform: rotate(calc(var(--r) * -1.5)); }
+.panel .pick .yes { --n: #FFEE8F; }
+.panel .pick .no { --n: #CFE6FF; --r: 2deg; }
+.panel .pick .way::before { background: rgba(255,232,115,0.85); }
+.panel .pick .way:nth-child(even) { --r: 1.5deg; }
+.panel .pick button:hover, .panel .pick button:focus-visible { transform: rotate(0deg) translateY(-3px); box-shadow: 0 1px 1px rgba(27,29,34,0.08), 0 14px 22px -10px rgba(27,29,34,0.36); }
 
 .panel .more { margin: 16px 0 0; display: flex; justify-content: center; gap: 20px; }
 .panel .more button {
@@ -123,10 +130,6 @@
 
 /* ---------- Sticky notes ---------- */
 .map-area { position: relative; }
-.map-note { min-height: 0; padding: 24px 18px 18px; text-align: left; }
-.map-note p { font-size: 15px; }
-.map-note { --n: #CFE6FF; --r: 2deg; position: absolute; z-index: 1; top: -84px; right: 4px; width: 190px; }
-@media (min-width: 701px) and (max-width: 1040px) { .map-note { position: relative; top: 0; right: 0; margin: 0 0 10px auto; } }
 .phone-only { display: none; }
 .game .text { min-width: 0; flex: 1; }
 .game .links { margin: 12px 0 0; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; }
@@ -134,7 +137,6 @@
 .game .links a:hover { text-decoration-color: var(--ink); }
 
 @media (max-width: 700px) {
-  .map-note { position: relative; top: 0; right: 0; width: auto; max-width: 250px; margin: 6px auto 22px; }
   .wide-only { display: none; }
   .phone-only { display: inline; }
   .panel { min-height: 0; }

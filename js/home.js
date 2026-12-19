@@ -97,7 +97,7 @@
     { yr: thesis.year, title: thesis.talk || "Talk", text: "A talk about my thesis, at Israel AGT Day, January 2026.", more: slidesHTML ? line(slidesHTML) : "" }, 1030);
   /* Games */
   if (galaxy) {
-    addNode("is-branch", YR[2019], GY, "2019", "First game", "itch.io",
+    addNode("is-branch", YR[2019], GY, "2019", "My first game", "itch.io",
       { yr: "Since March 2019", title: itch + " games on itch.io",
         text: "Self-taught in Unity and C#. " + galaxy.title + " was the first, in March 2019; " + (itch - 1) + " more followed.",
         more: line(ext("https://guygir.itch.io", "All games on itch.io ↗") + ' &nbsp; <a href="#work" data-pick="galaxy">See them below ↓</a>') }, 700);
@@ -452,6 +452,11 @@
     '<p class="sub">Research engineer on AI platforms at IBM. M.Sc. student at Reichman University.</p>' +
     '<p class="reach">guygir@gmail.com · github.com/guygir · guygir.itch.io</p>' +
     "<h2>Experience &amp; education</h2>" + ENTRIES.map((e) => row(e.year, e.title, [e.detail, e.award, e.note].filter(Boolean).join(" "))).join("") +
-    "<h2>Publications, patent &amp; awards</h2>" + pubs.join("") +
+    "<h2>Papers, patent, talk &amp; awards</h2>" + pubs.join("") +
     "<h2>Selected projects</h2>" + FEATURED.map((it) => row(TAGS[it.section] || it.tag, it.title, it.blurb + (it.href ? " " + it.href.replace(/^https?:\/\//, "") : ""))).join("");
+
+  /* On phones the timeline and the activity calendar scroll sideways: start them at the newest end. */
+  const toEnd = () => document.querySelectorAll(".tl-scroll, .cal-wrap").forEach((b) => { b.scrollLeft = b.scrollWidth; });
+  toEnd();
+  window.addEventListener("load", toEnd);
 })();

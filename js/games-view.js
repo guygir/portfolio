@@ -46,8 +46,8 @@
   function trail(n) { var t = []; for (; n; n = n.parent) t.unshift(n); return t; }
 
   /* ---------- Draw ---------- */
-  /* Wide screens show the whole map. Phones show the same map drawn wide: it runs off both
-     edges, follows where you are, and can be dragged sideways. */
+  /* Wide screens show the whole map. Phones show one step at a time: the way you came,
+     the fork you are on and its answers. */
   var mode = "whole";
 
   var wrap = document.getElementById("mapwrap");
@@ -60,15 +60,18 @@
 
   /* Which part of the tree is on the map, and where each node sits across it. */
   function pick() {
-    var base = root, levels = Infinity;
+    /* Step view (phones): only the way you came, the fork you are on, and its answers. */
+    var base = root, path = mode === "step" ? trail(here) : null;
     shown = []; ends = 0; deep = 0;
     (function walk(n, d) {
-      n.rel = d; n.end = n.leaf || d >= levels;
+      n.rel = d; n.end = n.leaf || (!!path && path.indexOf(n) === -1);
       shown.push(n);
       if (n.end) { n.v = ends++; return; }
       deep = Math.max(deep, d);
-      n.kids.forEach(function (k) { walk(k.to, d + 1); });
-      n.v = (n.kids[0].to.v + n.kids[n.kids.length - 1].to.v) / 2;
+      var kids = n.kids.map(function (k) { return k.to; });
+      if (path && n !== here) kids = kids.filter(function (k) { return path.indexOf(k) !== -1; });
+      kids.forEach(function (k) { walk(k, d + 1); });
+      n.v = (kids[0].v + kids[kids.length - 1].v) / 2;
     })(base, 0);
     return base;
   }
@@ -83,7 +86,7 @@
   }
 
   function draw() {
-    mode = narrow.matches ? "pan" : "whole";
+    mode = narrow.matches ? "step" : "whole";
     var base = pick();
     sideways = false;
     height = sideways ? Math.max(240, ends * 38) : Math.min(440, 190 + 50 * (deep + 1));
@@ -241,7 +244,7 @@
       panel.appendChild(el("h2", "", here.q));
       var pick = el("p", here.ways ? "pick many" : "pick");
       here.kids.forEach(function (k) {
-        var b = action(k.say, here.ways ? "no" : k.answer, function () { go(k.to, true); });
+        var b = action(k.say, here.ways ? "way" : k.answer, function () { go(k.to, true); });
         if (!first) first = b;
         pick.appendChild(b);
       });
@@ -271,7 +274,7 @@
 
   function go(n, focus) {
     here = n;
-    mark(); centre(true);
+    if (mode === "step") draw(); else { mark(); centre(true); }
     show(focus);
   }
 
