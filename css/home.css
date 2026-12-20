@@ -432,3 +432,15 @@ background: rgba(255, 255, 255, 0.6); box-shadow: 0 1px 1px rgba(27, 29, 34, 0.1
 .tl-sum { list-style: none; margin: 12px auto 0; padding: 0; display: inline-grid; gap: 4px; text-align: left; font-size: 14px; color: var(--mute); }
 .tl-sum li { display: flex; gap: 12px; align-items: baseline; }
 .tl-sum b { flex: none; width: 70px; font: 600 11px/1.6 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); text-align: right; }
+/* Phone: CV tile and photo side by side instead of stacked. */
+@media (max-width: 700px) {
+  .stage-inner { grid-template-columns: auto 1fr; column-gap: 24px; row-gap: 0; align-items: center; }
+  .intro, .id-foot { display: contents; }
+  .id-name, .id-hello, .id-groups { grid-column: 1 / -1; }
+  .id-groups { margin-top: 26px; }
+  .cv-sticker { grid-column: 1; margin-top: 36px; align-self: start; }
+  .polaroid { grid-column: 2; justify-self: end; margin: 36px 4px 0 0; }
+  .polaroid { --ph: clamp(120px, calc(100vw - 210px), 180px); }
+  .id-photo, .puzzle { width: var(--ph); height: var(--ph); }
+  .id-role { width: var(--ph); font-size: 12px; }
+}
