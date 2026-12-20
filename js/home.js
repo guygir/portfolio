@@ -145,9 +145,10 @@
       { label: "M.Sc. thesis", list: () => ITEMS.filter((it) => it.id === "iagt") },
     ] },
     { key: "games", label: "Games", groups: [
-      { label: "Standalone games", list: () => ITEMS.filter((it) => on(it) && it.section === "games") },
+      { label: "Standalone games", row: true, list: () => ITEMS.filter((it) => on(it) && it.section === "games" && !it.poc) },
       { label: "Published on itch.io", link: "https://guygir.itch.io",
         list: () => ITEMS.filter((it) => it.section === "games" && /itch\.io/.test(it.href || "")) },
+      { label: "Proofs of concept", row: true, list: () => ITEMS.filter((it) => on(it) && it.section === "games" && it.poc) },
     ] },
     { key: "projects", label: "Tools", groups: [{ list: () => ITEMS.filter((it) => on(it) && it.section === "projects") }] },
   ];
@@ -167,7 +168,7 @@
       const list = g.list(), n = list.length, base = Math.max(1, Math.ceil(Math.sqrt(n)));
       if (!n) return "";
       const honey = (c) => { for (let t = 0, r = 0; r < c && t < n; r++) { t += r % 2 ? c - 1 : c; if (t === n) return true; } return false; };
-      const cols = honey(base) ? base : honey(base + 1) ? base + 1 : base, even = !honey(cols) && n > cols, rows = [];
+      const cols = g.row ? n : honey(base) ? base : honey(base + 1) ? base + 1 : base, even = !honey(cols) && n > cols, rows = [];
       for (let i = 0, r = 0; i < n; r++) { const k = r % 2 && !even ? cols - 1 : cols; rows.push(list.slice(i, i + k)); i += k; }
       return (g.label ? '<p class="comb-label">' + esc(g.label) + (g.link ? " · " + ext(g.link, "see all ↗") : "") + "</p>" : "") +
         '<div class="comb-group' + (even ? " even" : "") + '" style="--cols:' + cols + '">' +
