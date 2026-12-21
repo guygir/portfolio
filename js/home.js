@@ -479,9 +479,13 @@
   const box = document.getElementById("visits");
   if (!box) return;
   const base = "https://guygir.goatcounter.com/counter/TOTAL.json";
-  const get = (q) => fetch(base + q).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  /* GoatCounter's cache keys on start/end only and never seems to expire, so
+     a far-future "end" that moves every 10 minutes gives a fresh URL. */
+  const slot = Math.floor((Date.now() - Date.UTC(2026, 11, 21)) / 6e5);
+  const end = new Date(Date.UTC(2030, 0, 1) + slot * 864e5).toISOString().slice(0, 10);
+  const get = (q) => fetch(base + "?end=" + end + q).then((r) => (r.ok ? r.json() : null)).catch(() => null);
   const day = new Date().toISOString().slice(0, 10);
-  Promise.all([get(""), get("?start=" + day)]).then(([all, today]) => {
+  Promise.all([get(""), get("&start=" + day)]).then(([all, today]) => {
     if (!all || !all.count) return;
     box.textContent = "Hey! You found me 🙂 " + all.count + " visitors" + (today && today.count ? " · " + today.count + " today" : "");
     box.hidden = false;
