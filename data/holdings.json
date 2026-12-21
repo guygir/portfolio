@@ -4,7 +4,7 @@
   "cards": 37,
   "sealed": 0,
   "graded": 0,
-  "value": 2606.82
+  "value": 2592.14
  },
  "top": [
   {
@@ -18,7 +18,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 407.69
+   "collectr_price": 410.09
   },
   {
    "id": 653093,
@@ -31,7 +31,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 184.73
+   "collectr_price": 189.51
   },
   {
    "id": 684632,
@@ -44,7 +44,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 178.96
+   "collectr_price": 177.33
   },
   {
    "id": 684633,
@@ -57,7 +57,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 153.0
+   "collectr_price": 152.6
   },
   {
    "id": 706059,
@@ -70,7 +70,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 122.16
+   "collectr_price": 121.97
   },
   {
    "id": 666781,
@@ -83,7 +83,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 99.72
+   "collectr_price": 99.4
   },
   {
    "id": 706014,
@@ -96,7 +96,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 96.98
+   "collectr_price": 98.41
   },
   {
    "id": 684635,
@@ -109,20 +109,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 82.53
-  },
-  {
-   "id": 653115,
-   "name": "Sett - The Boss (Overnumbered)",
-   "category": 89,
-   "group": 24344,
-   "set": "Origins",
-   "game": "Riftbound",
-   "finish": "Foil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 78.32
+   "collectr_price": 82.06
   },
   {
    "id": 653111,
@@ -135,7 +122,20 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 76.02
+   "collectr_price": 75.22
+  },
+  {
+   "id": 653115,
+   "name": "Sett - The Boss (Overnumbered)",
+   "category": 89,
+   "group": 24344,
+   "set": "Origins",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 74.27
   },
   {
    "id": 685604,
@@ -148,7 +148,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 68.84
+   "collectr_price": 69.06
   },
   {
    "id": 684501,
@@ -161,7 +161,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 61.72
+   "collectr_price": 64.65
   },
   {
    "id": 685521,
@@ -174,20 +174,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 60.34
-  },
-  {
-   "id": 653107,
-   "name": "Leona - Radiant Dawn (Overnumbered)",
-   "category": 89,
-   "group": 24344,
-   "set": "Origins",
-   "game": "Riftbound",
-   "finish": "Foil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 60.1
+   "collectr_price": 61.19
   },
   {
    "id": 706024,
@@ -200,7 +187,20 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 57.88
+   "collectr_price": 58.0
+  },
+  {
+   "id": 653107,
+   "name": "Leona - Radiant Dawn (Overnumbered)",
+   "category": 89,
+   "group": 24344,
+   "set": "Origins",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 57.31
   },
   {
    "id": 653095,
@@ -213,7 +213,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 57.64
+   "collectr_price": 57.0
   },
   {
    "id": 707678,
@@ -226,7 +226,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 53.54
+   "collectr_price": 50.64
   },
   {
    "id": 666468,
@@ -239,7 +239,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 48.04
+   "collectr_price": 46.51
   },
   {
    "id": 668214,
@@ -252,20 +252,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 44.03
-  },
-  {
-   "id": 721346,
-   "name": "K'Sante, Courageous (Showcase)",
-   "category": 89,
-   "group": 24819,
-   "set": "Radiance",
-   "game": "Riftbound",
-   "finish": "Foil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 43.34
+   "collectr_price": 43.9
   },
   {
    "id": 664942,
@@ -278,7 +265,20 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 42.18
+   "collectr_price": 42.43
+  },
+  {
+   "id": 721346,
+   "name": "K'Sante, Courageous (Showcase)",
+   "category": 89,
+   "group": 24819,
+   "set": "Radiance",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 41.14
   },
   {
    "id": 666782,
@@ -291,33 +291,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 40.64
-  },
-  {
-   "id": 668209,
-   "name": "Karma - Channeler (Overnumbered)",
-   "category": 89,
-   "group": 24519,
-   "set": "Spiritforged",
-   "game": "Riftbound",
-   "finish": "Foil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 38.51
-  },
-  {
-   "id": 721354,
-   "name": "Yone, Blademaster (Heartsteel Overnumbered)",
-   "category": 89,
-   "group": 24819,
-   "set": "Radiance",
-   "game": "Riftbound",
-   "finish": "Foil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 38.25
+   "collectr_price": 40.41
   },
   {
    "id": 653105,
@@ -330,50 +304,24 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 38.23
+   "collectr_price": 39.58
   },
   {
-   "id": 707675,
-   "name": "Renekton, Brute (Overnumbered)",
+   "id": 721354,
+   "name": "Yone, Blademaster (Heartsteel Overnumbered)",
    "category": 89,
-   "group": 24698,
-   "set": "Vendetta",
+   "group": 24819,
+   "set": "Radiance",
    "game": "Riftbound",
    "finish": "Foil",
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 38.2
+   "collectr_price": 38.16
   },
   {
-   "id": 707662,
-   "name": "Nasus, Guardian of Knowledge (Overnumbered)",
-   "category": 89,
-   "group": 24698,
-   "set": "Vendetta",
-   "game": "Riftbound",
-   "finish": "Foil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 37.97
-  },
-  {
-   "id": 706123,
-   "name": "Zed, From the Shadows (Overnumbered)",
-   "category": 89,
-   "group": 24698,
-   "set": "Vendetta",
-   "game": "Riftbound",
-   "finish": "Foil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 37.76
-  },
-  {
-   "id": 666467,
-   "name": "Lucian - Purifier (Overnumbered)",
+   "id": 668209,
+   "name": "Karma - Channeler (Overnumbered)",
    "category": 89,
    "group": 24519,
    "set": "Spiritforged",
@@ -382,7 +330,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 37.5
+   "collectr_price": 38.0
   },
   {
    "id": 666785,
@@ -396,6 +344,58 @@
    "qty": 1,
    "card": true,
    "collectr_price": 37.48
+  },
+  {
+   "id": 666467,
+   "name": "Lucian - Purifier (Overnumbered)",
+   "category": 89,
+   "group": 24519,
+   "set": "Spiritforged",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 37.24
+  },
+  {
+   "id": 707675,
+   "name": "Renekton, Brute (Overnumbered)",
+   "category": 89,
+   "group": 24698,
+   "set": "Vendetta",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 36.0
+  },
+  {
+   "id": 707662,
+   "name": "Nasus, Guardian of Knowledge (Overnumbered)",
+   "category": 89,
+   "group": 24698,
+   "set": "Vendetta",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 35.37
+  },
+  {
+   "id": 706123,
+   "name": "Zed, From the Shadows (Overnumbered)",
+   "category": 89,
+   "group": 24698,
+   "set": "Vendetta",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 35.33
   }
  ]
 }
