@@ -444,3 +444,6 @@ background: rgba(255, 255, 255, 0.6); box-shadow: 0 1px 1px rgba(27, 29, 34, 0.1
   .id-photo, .puzzle { width: var(--ph); height: var(--ph); }
   .id-role { width: var(--ph); font-size: 12px; }
 }
+/* Visitor count, hidden in plain sight: same colour as the page until hovered or tapped. */
+.contact .visits { display: inline-block; margin: 14px 0 0; padding: 4px 6px; font-size: 12px; letter-spacing: 0.04em; color: var(--subtle); opacity: 0; font-variant-numeric: tabular-nums; cursor: default; transition: opacity 300ms; outline: 0; -webkit-tap-highlight-color: transparent; }
+.contact .visits:hover, .contact .visits:focus { opacity: 1; }

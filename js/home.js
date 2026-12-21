@@ -150,7 +150,10 @@
         list: () => ITEMS.filter((it) => it.section === "games" && /itch\.io/.test(it.href || "")) },
       { label: "Proofs of concept", row: true, list: () => ITEMS.filter((it) => on(it) && it.section === "games" && it.poc) },
     ] },
-    { key: "projects", label: "Tools", groups: [{ list: () => ITEMS.filter((it) => on(it) && it.section === "projects") }] },
+    { key: "projects", label: "Tools", groups: [
+      { list: () => ITEMS.filter((it) => on(it) && it.section === "projects" && !it.skill) },
+      { label: "Skills", row: true, list: () => ITEMS.filter((it) => on(it) && it.skill) },
+    ] },
   ];
   const itemsOf = (c) => c.groups.reduce((all, g) => all.concat(g.list()), []);
   const catOf = (it) => CATS.find((c) => itemsOf(c).includes(it));
@@ -193,7 +196,7 @@
     detail.innerHTML =
       '<figure><img src="' + esc(img(it.cover)) + '" alt="' + esc(it.title) + '" />' +
       (it.hover && it.hover !== it.cover ? '<img src="' + esc(img(it.hover)) + '" alt="" />' : "") + "</figure>" +
-      '<div class="tag">' + esc(TAGS[it.section] || it.tag) + (it.status === "archive" ? " · Archive" : "") + "</div>" +
+      '<div class="tag">' + esc((it.skill && it.tag) || TAGS[it.section] || it.tag) + (it.status === "archive" ? " · Archive" : "") + "</div>" +
       "<h3>" + esc(it.title) + "</h3>" +
       "<p>" + esc(it.blurb + (it.more ? " " + it.more : "")) + "</p>" +
       (it.detail ? '<p class="meta">' + esc(it.detail) + "</p>" : "") +
@@ -271,6 +274,15 @@
       '<g fill="#fff"><circle cx="31" cy="28" r="6"/><circle cx="31" cy="44" r="6"/><circle cx="31" cy="60" r="6"/></g><g fill="' + SUN + '"><rect x="61" y="29" width="14" height="14" rx="3.5"/><rect x="61" y="48" width="14" height="14" rx="3.5"/></g>'],
     boxscore: ["#B9772E",
       '<rect x="21" y="24" width="58" height="42" rx="3" fill="#EDBE74" stroke="#fff" stroke-width="2.6"/><g fill="none" stroke="#fff" stroke-width="2.2"><path d="M50 24v42"/><circle cx="50" cy="45" r="7"/><path d="M21 36h10v18H21M79 36H69v18h10"/></g>'],
+    booktocourse: ["#24324A",
+      '<path d="M16 30q7-3 14 0v26q-7-3-14 0z" fill="#fff"/><path d="M30 30q7-3 14 0v26q-7-3-14 0z" fill="#E9E3D6"/><path d="M30 30v26" stroke="#24324A" stroke-width="1.2"/>' +
+      '<path d="M48 43h9M54 39l4 4-4 4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="M66 40v7q7 4.5 14 0v-7z" fill="#E0B24A"/><path d="M61 38.500l12-6 12 6-12 6z" fill="' + SUN + '"/>' +
+      '<path d="M85 38.500v9" stroke="' + SUN + '" stroke-width="1.6" stroke-linecap="round"/><circle cx="85" cy="49" r="2" fill="' + SUN + '"/>'],
+    gametutor: ["#5B3FA0",
+      '<rect x="20" y="20" width="50" height="38" rx="4" fill="#fff"/><rect x="25" y="25" width="17" height="15" rx="2" fill="#C9BEEA"/><path d="M25 40l6-7 4 4 3-3 4 6z" fill="#5B3FA0"/>' +
+      '<g fill="#C5CAD3"><rect x="46" y="26" width="19" height="3.2" rx="1.6"/><rect x="46" y="32" width="15" height="3.2" rx="1.6"/><rect x="25" y="45" width="40" height="3.2" rx="1.6"/><rect x="25" y="51" width="30" height="3.2" rx="1.6"/></g>' +
+      '<rect x="56" y="46" width="24" height="24" rx="5" fill="' + SUN + '"/><g fill="' + INK + '"><circle cx="62" cy="52" r="2.3"/><circle cx="74" cy="52" r="2.3"/><circle cx="68" cy="58" r="2.3"/><circle cx="62" cy="64" r="2.3"/><circle cx="74" cy="64" r="2.3"/></g>'],
     /* Archive */
     rps: ["#55607A",
       '<circle cx="31" cy="45" r="9.5" fill="#fff"/><rect x="43" y="33" width="15" height="23" rx="2.5" fill="' + SUN + '"/>' +
@@ -460,4 +472,18 @@
   const toEnd = () => document.querySelectorAll(".tl-scroll, .cal-wrap").forEach((b) => { b.scrollLeft = b.scrollWidth; });
   toEnd();
   window.addEventListener("load", toEnd);
+})();
+
+/* Visitor count from GoatCounter (unique visitors). Stays hidden if the counter is off or blocked. */
+(() => {
+  const box = document.getElementById("visits");
+  if (!box) return;
+  const base = "https://guygir.goatcounter.com/counter/TOTAL.json";
+  const get = (q) => fetch(base + q).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+  const day = new Date().toISOString().slice(0, 10);
+  Promise.all([get(""), get("?start=" + day)]).then(([all, today]) => {
+    if (!all || !all.count) return;
+    box.textContent = "Hey! You found me 🙂 " + all.count + " visitors" + (today && today.count ? " · " + today.count + " today" : "");
+    box.hidden = false;
+  });
 })();
