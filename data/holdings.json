@@ -4,7 +4,7 @@
   "cards": 37,
   "sealed": 0,
   "graded": 0,
-  "value": 2592.14
+  "value": 2563.34
  },
  "top": [
   {
@@ -18,7 +18,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 410.09
+   "collectr_price": 404.39
   },
   {
    "id": 653093,
@@ -31,7 +31,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 189.51
+   "collectr_price": 192.01
   },
   {
    "id": 684632,
@@ -44,7 +44,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 177.33
+   "collectr_price": 176.06
   },
   {
    "id": 684633,
@@ -57,7 +57,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 152.6
+   "collectr_price": 149.09
   },
   {
    "id": 706059,
@@ -70,20 +70,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 121.97
-  },
-  {
-   "id": 666781,
-   "name": "Azir - Emperor of the Sands (Overnumbered)",
-   "category": 89,
-   "group": 24519,
-   "set": "Spiritforged",
-   "game": "Riftbound",
-   "finish": "Foil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 99.4
+   "collectr_price": 120.44
   },
   {
    "id": 706014,
@@ -96,7 +83,20 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 98.41
+   "collectr_price": 103.86
+  },
+  {
+   "id": 666781,
+   "name": "Azir - Emperor of the Sands (Overnumbered)",
+   "category": 89,
+   "group": 24519,
+   "set": "Spiritforged",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 95.82
   },
   {
    "id": 684635,
@@ -109,20 +109,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 82.06
-  },
-  {
-   "id": 653111,
-   "name": "Viktor - Herald of the Arcane (Overnumbered)",
-   "category": 89,
-   "group": 24344,
-   "set": "Origins",
-   "game": "Riftbound",
-   "finish": "Foil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 75.22
+   "collectr_price": 80.76
   },
   {
    "id": 653115,
@@ -135,7 +122,20 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 74.27
+   "collectr_price": 74.39
+  },
+  {
+   "id": 653111,
+   "name": "Viktor - Herald of the Arcane (Overnumbered)",
+   "category": 89,
+   "group": 24344,
+   "set": "Origins",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 72.84
   },
   {
    "id": 685604,
@@ -148,7 +148,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 69.06
+   "collectr_price": 69.12
   },
   {
    "id": 684501,
@@ -161,7 +161,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 64.65
+   "collectr_price": 66.19
   },
   {
    "id": 685521,
@@ -174,7 +174,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 61.19
+   "collectr_price": 61.43
   },
   {
    "id": 706024,
@@ -187,7 +187,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 58.0
+   "collectr_price": 57.56
   },
   {
    "id": 653107,
@@ -200,7 +200,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 57.31
+   "collectr_price": 56.61
   },
   {
    "id": 653095,
@@ -213,7 +213,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 57.0
+   "collectr_price": 56.29
   },
   {
    "id": 707678,
@@ -226,20 +226,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 50.64
-  },
-  {
-   "id": 666468,
-   "name": "Yone - Blademaster (Overnumbered)",
-   "category": 89,
-   "group": 24519,
-   "set": "Spiritforged",
-   "game": "Riftbound",
-   "finish": "Foil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 46.51
+   "collectr_price": 46.6
   },
   {
    "id": 668214,
@@ -252,7 +239,20 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 43.9
+   "collectr_price": 43.64
+  },
+  {
+   "id": 666468,
+   "name": "Yone - Blademaster (Overnumbered)",
+   "category": 89,
+   "group": 24519,
+   "set": "Spiritforged",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 43.11
   },
   {
    "id": 664942,
@@ -265,33 +265,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 42.43
-  },
-  {
-   "id": 721346,
-   "name": "K'Sante, Courageous (Showcase)",
-   "category": 89,
-   "group": 24819,
-   "set": "Radiance",
-   "game": "Riftbound",
-   "finish": "Foil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 41.14
-  },
-  {
-   "id": 666782,
-   "name": "Jax - Grandmaster At Arms (Overnumbered)",
-   "category": 89,
-   "group": 24519,
-   "set": "Spiritforged",
-   "game": "Riftbound",
-   "finish": "Foil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 40.41
+   "collectr_price": 42.11
   },
   {
    "id": 653105,
@@ -304,7 +278,20 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 39.58
+   "collectr_price": 40.25
+  },
+  {
+   "id": 666782,
+   "name": "Jax - Grandmaster At Arms (Overnumbered)",
+   "category": 89,
+   "group": 24519,
+   "set": "Spiritforged",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 40.22
   },
   {
    "id": 721354,
@@ -317,33 +304,20 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 38.16
+   "collectr_price": 37.71
   },
   {
-   "id": 668209,
-   "name": "Karma - Channeler (Overnumbered)",
+   "id": 721346,
+   "name": "K'Sante, Courageous (Showcase)",
    "category": 89,
-   "group": 24519,
-   "set": "Spiritforged",
+   "group": 24819,
+   "set": "Radiance",
    "game": "Riftbound",
    "finish": "Foil",
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 38.0
-  },
-  {
-   "id": 666785,
-   "name": "Seal of Unity (Overnumbered)",
-   "category": 89,
-   "group": 24519,
-   "set": "Spiritforged",
-   "game": "Riftbound",
-   "finish": "Foil",
-   "condition": "Near Mint",
-   "qty": 1,
-   "card": true,
-   "collectr_price": 37.48
+   "collectr_price": 37.08
   },
   {
    "id": 666467,
@@ -356,7 +330,20 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 37.24
+   "collectr_price": 37.07
+  },
+  {
+   "id": 668209,
+   "name": "Karma - Channeler (Overnumbered)",
+   "category": 89,
+   "group": 24519,
+   "set": "Spiritforged",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 36.98
   },
   {
    "id": 707675,
@@ -369,11 +356,11 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 36.0
+   "collectr_price": 35.38
   },
   {
-   "id": 707662,
-   "name": "Nasus, Guardian of Knowledge (Overnumbered)",
+   "id": 706009,
+   "name": "Renekton - Butcher of the Sands (Overnumbered)",
    "category": 89,
    "group": 24698,
    "set": "Vendetta",
@@ -382,7 +369,7 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 35.37
+   "collectr_price": 35.38
   },
   {
    "id": 706123,
@@ -395,7 +382,20 @@
    "condition": "Near Mint",
    "qty": 1,
    "card": true,
-   "collectr_price": 35.33
+   "collectr_price": 35.28
+  },
+  {
+   "id": 666785,
+   "name": "Seal of Unity (Overnumbered)",
+   "category": 89,
+   "group": 24519,
+   "set": "Spiritforged",
+   "game": "Riftbound",
+   "finish": "Foil",
+   "condition": "Near Mint",
+   "qty": 1,
+   "card": true,
+   "collectr_price": 34.71
   }
  ]
 }
