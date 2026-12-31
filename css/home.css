@@ -342,7 +342,6 @@ background: rgba(255, 255, 255, 0.6); box-shadow: 0 1px 1px rgba(27, 29, 34, 0.1
 .contact .mail { display: inline-block; margin: 12px 0 26px; font: 500 clamp(26px, 5vw, 44px)/1.15 var(--serif); letter-spacing: -0.02em; text-decoration: none; padding: 0 8px; }
 .contact ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 24px; font-size: 14px; color: var(--mute); }
 .contact ul a { text-decoration: none; }
-.contact small { display: block; margin-top: 44px; font-size: 12px; color: var(--subtle); }
 
 /* ---------- Side dots ---------- */
 .dots { position: fixed; right: 18px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 4px; z-index: 20; }
@@ -470,6 +469,6 @@ background: rgba(255, 255, 255, 0.6); box-shadow: 0 1px 1px rgba(27, 29, 34, 0.1
 .reel p { margin: 9px 0 0; text-align: center; text-wrap: balance; font: italic 400 12px/1.35 var(--serif); color: var(--ink); }
 .reel p a { display: block; width: fit-content; margin: 6px auto 0; font-size: 11px; color: var(--mute); }
 @media (min-width: 900px) {
+  .contact { padding-block: 96px 56px; }
   .contact .reel { position: absolute; left: max(32px, calc(50% - 500px)); top: 50%; margin: -122px 0 0; }
-  .contact small { max-width: 440px; margin-inline: auto; }
 }
