@@ -491,3 +491,32 @@
     box.hidden = false;
   });
 })();
+
+/* Video card: plays muted while on screen, pauses off screen. No autoplay attribute,
+   so nothing moves before this runs and reduced motion can start on the poster. */
+(() => {
+  const box = document.getElementById("reel");
+  if (!box) return;
+  const video = box.querySelector("video"), play = box.querySelector(".reel-play"), sound = box.querySelector(".reel-sound");
+  let wanted = !matchMedia("(prefers-reduced-motion: reduce)").matches, seen = false;
+  video.muted = true;
+  const sync = () => {
+    if (!wanted || !seen || document.hidden) return video.pause();
+    video.play().catch((e) => {
+      /* Browser refused to resume with sound: carry on muted. */
+      if (e.name === "NotAllowedError" && !video.muted) { video.muted = true; video.play().catch(() => {}); }
+    });
+  };
+  const paint = () => {
+    box.classList.toggle("playing", !video.paused);
+    box.classList.toggle("sound", !video.muted);
+    play.setAttribute("aria-label", video.paused ? "Play video" : "Pause video");
+    sound.setAttribute("aria-label", video.muted ? "Unmute video" : "Mute video");
+  };
+  ["play", "pause", "volumechange"].forEach((e) => video.addEventListener(e, paint));
+  play.addEventListener("click", () => { wanted = video.paused; sync(); });
+  sound.addEventListener("click", () => { video.muted = !video.muted; });
+  document.addEventListener("visibilitychange", sync);
+  new IntersectionObserver((list) => { seen = list[list.length - 1].isIntersecting; sync(); }, { threshold: 0.25 }).observe(video);
+  paint();
+})();

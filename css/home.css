@@ -447,3 +447,29 @@ background: rgba(255, 255, 255, 0.6); box-shadow: 0 1px 1px rgba(27, 29, 34, 0.1
 /* Visitor count, hidden in plain sight: same colour as the page until hovered or tapped. */
 .contact .visits { display: inline-block; margin: 14px 0 0; padding: 4px 6px; font-size: 12px; letter-spacing: 0.04em; color: var(--subtle); opacity: 0; font-variant-numeric: tabular-nums; cursor: default; transition: opacity 300ms; outline: 0; -webkit-tap-highlight-color: transparent; }
 .contact .visits:hover, .contact .visits:focus { opacity: 1; }
+
+/* ---------- Video card: a small taped photo at the left of the footer ---------- */
+.contact { position: relative; }
+.reel { position: relative; box-sizing: border-box; width: 172px; margin: 44px auto 0; padding: 9px 9px 10px; background: #fff; box-shadow: 0 1px 2px rgba(27, 29, 34, 0.12), 0 14px 34px rgba(27, 29, 34, 0.12); rotate: -1.8deg; transition: rotate 400ms var(--ease), opacity 700ms var(--ease), transform 700ms var(--ease); }
+.reel:hover, .reel:focus-within { rotate: 0deg; }
+/* The clip is 9:16 with black bars; this crop shows just the picture. Its caption is set as text below. */
+.reel-frame { position: relative; aspect-ratio: 540 / 464; overflow: hidden; background: #000; }
+.reel video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 68.1%; }
+.reel button { position: absolute; display: grid; place-items: center; color: #fff; cursor: pointer; }
+.reel button:focus-visible { outline: 2px solid var(--hi); outline-offset: -3px; }
+.reel svg { fill: currentColor; }
+.reel-play { inset: 0; width: 100%; height: 100%; }
+.reel-play svg { box-sizing: border-box; width: 44px; height: 44px; padding: 12px; border-radius: 50%; background: rgba(27, 29, 34, 0.8); transition: opacity 200ms; }
+.reel.playing .reel-play svg { opacity: 0; }
+.reel-sound { right: -4px; bottom: -4px; width: 44px; height: 44px; }
+.reel-sound svg { box-sizing: border-box; width: 26px; height: 26px; padding: 6px; border-radius: 50%; background: rgba(27, 29, 34, 0.8); transition: background 200ms; }
+.reel-sound:hover svg { background: var(--ink); }
+.reel-sound .on, .reel-sound .off { fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; }
+.reel-sound .on, .reel.sound .reel-sound .off { display: none; }
+.reel.sound .reel-sound .on { display: inline; }
+.reel p { margin: 9px 0 0; text-align: center; text-wrap: balance; font: italic 400 12px/1.35 var(--serif); color: var(--ink); }
+.reel p a { display: block; width: fit-content; margin: 6px auto 0; font-size: 11px; color: var(--mute); }
+@media (min-width: 900px) {
+  .contact .reel { position: absolute; left: max(32px, calc(50% - 500px)); top: 50%; margin: -122px 0 0; }
+  .contact small { max-width: 440px; margin-inline: auto; }
+}
